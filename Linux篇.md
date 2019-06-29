@@ -17,7 +17,7 @@ username:表示用户名
 host:表示用户在哪个主机上可以登录
 password:设置账号的密码
 
-6.配置navicat可以访问mysql
+6.配置navicat可以访问mysql/n
 ALTER USER 'root'@'%' IDENTIFIED BY 'yourpassword' PASSWORD EXPIRE NEVER;
 ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'yourpassword';
 FLUSH PRIVILEGES;
