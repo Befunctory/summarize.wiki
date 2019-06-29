@@ -21,3 +21,24 @@ password:设置账号的密码
 `ALTER USER 'root'@'%' IDENTIFIED BY 'yourpassword' PASSWORD EXPIRE NEVER;`
 `ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'yourpassword';`
 `FLUSH PRIVILEGES;`
+
+7.查看正在运行的容器
+`docker ps `
+查看所有的容器
+`docker ps -a`
+
+8.docker进入一个正在运行的容器
+`docker exec -it mysql /bin/bash`
+
+
+
+
+
+
+
+
+
+
+
+
+
