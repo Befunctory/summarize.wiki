@@ -11,3 +11,13 @@ sudo docker run --name=mysql -it -p 3306:3306 -e MYSQL_ROOT_PASSWORD=emc123123 -
 4.加上了 -f 就是强制删除一个容器
 docker rm -f 容器的名字或ID
 
+5.Mysql创建用户
+CREATE USER 'username'@'host' IDENTIFIED BY 'password';
+username:表示用户名
+host:表示用户在哪个主机上可以登录
+password:设置账号的密码
+
+6.配置navicat可以访问mysql
+ALTER USER 'root'@'%' IDENTIFIED BY 'yourpassword' PASSWORD EXPIRE NEVER;
+ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'yourpassword';
+FLUSH PRIVILEGES;
