@@ -30,7 +30,16 @@ password:设置账号的密码
 8.docker进入一个正在运行的容器
 `docker exec -it mysql /bin/bash`
 
+9.退出一个容器
+`ctrl+p+q(同时按)`
 
+10.docker启动一个存在的容器
+docker start CONTAINER_ID
+
+11.centos配置自动执行脚本
+centos下找到这个文件： `/etc/rc.d/rc.local`
+设置该文件可执行：`chmod +x /etc/rc.d/rc.local`
+往这个文件写入你要执行的脚本。
 
 
 
