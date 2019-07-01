@@ -106,7 +106,145 @@ API（通过countdownlatch设置阻塞的线程数量，然后当每个线程执
 定义,例如，每个线程都要执行写和读，需求必须是写完才能读，那么，所有的线程就必须设置一个阻塞（await），
 等待所有线程的读执行完后，再继续执行读的操作。
 高级用法：可以通过增加cyclicbarrier的构造参数Runnable，定义一个await之后执行run的方法，由离await最近的线程执行。
-cyclicBarrier可以重用，而countdownlatch不可以。因为cyclicbarrier不会减少阻塞线程的数量，而countdoanlatch却有countdown减少了阻塞值，所以不可以重用。
+cyclicBarrier可以重用，而countdownlatch不可以。因为cyclicbarrier不会减少阻塞线程的数量，而countdownlatch却由于countdown减少了阻塞值，所以不可以重用。
+
+public class TestC {
+
+
+    public static void main(String[] args) {
+        int M = 5;
+        CyclicBarrier cyclicBarrier = new CyclicBarrier(M);
+        try {
+            for (int i = M; i > 0; i--) {
+                try {
+                    Thread.sleep(1000);
+                } catch (Exception e) {
+
+                }
+                Thread thread = new Thread(new TestD(cyclicBarrier));
+                thread.start();
+
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+
+    }
+
+
+}
+
+class TestD implements Runnable {
+
+    CyclicBarrier cyclicBarrier;
+
+    TestD(CyclicBarrier cyclicBarrier) {
+        this.cyclicBarrier = cyclicBarrier;
+    }
+
+    @Override
+    public void run() {
+        try {
+            Thread.sleep(1000);
+            System.out.println("写线程" + Thread.currentThread().getName() + "执行完毕");
+            cyclicBarrier.await();
+            System.out.println("读线程" + Thread.currentThread().getName() + "执行完毕");
+        } catch (Exception e) {
+
+        }
+
+    }
+}
+
+执行结果：
+1. 写线程Thread-0执行完毕
+1. 写线程Thread-1执行完毕
+1. 写线程Thread-2执行完毕
+1. 写线程Thread-3执行完毕
+1. 写线程Thread-4执行完毕
+1. 读线程Thread-4执行完毕
+1. 读线程Thread-0执行完毕
+1. 读线程Thread-1执行完毕
+1. 读线程Thread-3执行完毕
+1. 读线程Thread-2执行完毕
+
+
+### samphore:
+
+(信号量)定义：适用场景，资源有限，多人竞争。通过acquire请求许可，请求成功通过release释放许可。
+semaphore构造器参数有许可数目和是否公平（意思就是等待时间越久越先获取到许可）
+
+public class TestE {
+
+    public static void main(String[] args) {
+        //设置有10个竞争者
+        int M = 10;
+        //设置有七个资源
+        Semaphore semaphore = new Semaphore(4);
+
+        try {
+            for (int i = M; i > 0; i--) {
+                Thread.sleep(1000);
+                Thread thread = new Thread(new TestF(semaphore));
+                thread.start();
+            }
+        } catch (Exception e) {
+
+        }
+
+
+    }
+}
+
+class TestF implements Runnable {
+
+    Semaphore semaphore;
+
+    TestF(Semaphore semaphore) {
+        this.semaphore = semaphore;
+    }
+
+    @Override
+    public void run() {
+        try {
+            semaphore.acquire();
+
+            Thread.sleep(3000);
+            System.out.println(Thread.currentThread().getName() + "请求到资源，继续往下执行");
+            Thread.sleep(3000);
+            semaphore.release();
+            System.out.println(Thread.currentThread().getName() + "释放资源");
+        } catch (Exception e) {
+
+        }
+
+
+    }
+}
+
+代码执行结果：
+1. Thread-0请求到资源，继续往下执行
+1. Thread-1请求到资源，继续往下执行
+1. Thread-2请求到资源，继续往下执行
+1. Thread-3请求到资源，继续往下执行
+1. Thread-0释放资源
+1. Thread-1释放资源
+1. Thread-2释放资源
+1. Thread-4请求到资源，继续往下执行
+1. Thread-3释放资源
+1. Thread-5请求到资源，继续往下执行
+1. Thread-6请求到资源，继续往下执行
+1. Thread-7请求到资源，继续往下执行
+1. Thread-4释放资源
+1. Thread-5释放资源
+1. Thread-6释放资源
+1. Thread-7释放资源
+1. Thread-8请求到资源，继续往下执行
+1. Thread-9请求到资源，继续往下执行
+1. Thread-8释放资源
+1. Disconnected from the target VM, address: '127.0.0.1:49876', transport: 'socket'
+1. Thread-9释放资源
 
 
  
