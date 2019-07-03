@@ -8,7 +8,9 @@ Welcome to the summarize wiki!
 ## jvm
 
 栈区：用于存储对象引用和基本数据类型（每个栈的数据都是私有的）
+
 方法区：class文件、static变量、方法、静态区
+
 堆区：一切new出来的对象,数组，（被所有线程共享）
 
 `String a="abc"; ----->这个"abc"存储在栈中，可被多个变量共享。`
