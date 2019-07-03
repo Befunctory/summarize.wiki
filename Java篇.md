@@ -249,7 +249,65 @@ class TestF implements Runnable {
 
  ### 线程池
 
+为什么使用线程池？
 
+使用线程池就是为了减少创建和销毁线程的次数，每个工作线程都可以重复利用，可执行多个任务，节约应用内存（线程开的越多，消耗的内存越大，最后死机）
+
+线程池的作用？
+
+线程池的作用就是限制系统中执行线程的数量。根据系统的环境情况可以自动或手动设置线程数量，达到运行的最佳效果，少了浪费资源，多了造成系统拥挤，效率不高。用线程池控制线程数量，其它线程排队等候。一个任务执行完毕，再从队列中取最前面的任务开始运行。若队列中没有等待进程，线程池的这一资源处于等待。当一个新任务需要运行时，如果线程池中有等待的工作线程，就可以开始运行了，否则进入等待队列。
+
+
+
+
+public class TestH {
+
+    public static void main(String[] args) {
+        //创建线程数量为3线程池
+        ExecutorService executorService = Executors.newFixedThreadPool(10);
+        LinkedList<String> list = new LinkedList<>();
+        for (int u = 0; u < 100000; u++) {
+            list.add("这是任务" + u);
+        }
+
+        Iterator<String> iterator = list.iterator();
+        long start = System.currentTimeMillis();
+        while (iterator.hasNext()) {
+            final String poll = list.poll();
+            executorService.execute(new Runnable() {
+                @Override
+                public void run() {
+                    System.out.println(Thread.currentThread().getName() + "执行任务");
+                    sleep2(((int) Math.random()) * 800);
+                    System.out.println(Thread.currentThread().getName() + "执行任务完毕" + poll);
+
+                }
+            });
+        }
+
+
+        try {
+            System.out.println("等待关闭线程池");
+            //executorService.shutdown();
+            System.out.println("线程池已关闭");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        long end = System.currentTimeMillis();
+        System.out.println("所用时间：" + (end - start));
+    }
+
+    public static void sleep2(int i) {
+        try {
+
+            Thread.sleep(i);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+}
 
 
 
