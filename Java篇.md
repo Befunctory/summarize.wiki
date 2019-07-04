@@ -310,6 +310,75 @@ public class TestH {
 
 
 }
+### 并发编程 三大性质
+原子性：原子操作是指一个操作不会被调度机制打断，一旦开始，就一直运行到结束，中间不会有任何线程切换。
+（基本类型的单次读写操作是原子性的，但是符合操作，如：int i=0；i++；就是非原子性的。）
+
+可见性：是指一个线程对变量的值进行了修改，其他线程能够立即得知这个修改。
+
+有序性：如果在本线程内观察，所有的操作都是有序的，如果在一个线程观察另一个线程，所有操作都是无序的。
+
+
+happens-before?
+
+正确的翻译：前一个操作的结果可以被后续操作获取，说白点，就是前面一个操作把变量a赋值为1，那后面一个操作肯定就知道a已经变成了1，
+我们编写的程序都要经过优化后（编译器和处理器会对我们的程序进行优化已提高效率）才会被运行。其中另一种优化方式就是指令重排序，重排序要遵守happends-before规则。（如果后一操作使用的变量受其它操作的影响，自然不能进行重排序）
+
+join?
+
+假设：Parent(父线程)，Child（子线程），父线程启动子线程，调用child.join()，则子线程正常运行，父线程会等待子线程运行完毕后继续往下执行。
+public class TestI {
+
+    public static void main(String[] args) {
+        Thread thread = new Thread(new Parent());
+        thread.start();
+    }
+
+}
+
+class Parent implements Runnable {
+
+
+    @Override
+    public void run() {
+        System.out.println("这是父线程");
+        try {
+            Thread.sleep(3000);
+
+            Thread thread = new Thread(new Child());
+            thread.start();
+            thread.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+
+        System.out.println("这是父线程---执行完毕");
+    }
+}
+
+class Child implements Runnable {
+
+
+    @Override
+    public void run() {
+        System.out.println("这是子线程");
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        System.out.println("子线程---执行完毕");
+    }
+}
+
+
+
+
+
+
+
+
 
 
 
