@@ -426,6 +426,29 @@ Lock?
 Callable的call方法可以返回值和抛出异常，Callable可以返回装载有计算结果的Future对象。
 实现Callable接口，重写call方法，首先Callable规定的方法是call(),  而Runnable规定的run方法；其次，Callable的任务执行后可返回值，而Runnable是不能返回值；然后call方法可抛出异常，而run方法是不能抛出异常的；最后运行Callable任务可以拿到Future对象。
 
+public class TestO implements Callable {
+
+
+    @Override
+    public Object call() throws Exception {
+        JSONObject jsonObject = new JSONObject();
+
+        System.out.println("this is a callable thread");
+
+        jsonObject.put("msg", "success");
+
+        return jsonObject;
+    }
+
+    public static void main(String[] args) throws Exception{
+
+        Object call = new TestO().call();
+        System.out.println(call);
+
+
+    }
+}
+
 
 
 
