@@ -386,6 +386,55 @@ synchorized?
 
 
 
+Atomic?
+1. AtomicInteger：以原子更新的方式更新Integer;其它数据类型API也类似，保证了并发情况下的数据准确性。
+1. addAndGet(int num):以原子方式将输入的数值与实例中原本的值相加，并返回最后的结果。
+1. incrementAndGet():以原子的方式将实例中的原值进行加1操作，并返回最终相加后的结果。
+1. getAndSet(int num):将实例中的值更新为新值，并返回旧值。
+1. getAndIncrement():以原子的方式将实例中原值加1，并返回自增前的旧值。
+
+
+
+
+CAS?
+
+是一种乐观锁，判断到冲突的时候，选择挂起线程或者失败的线程重新尝试。
+存在的问题：
+1. ABA？CAS比较交换的过程可以理解为CAS(V,O,N),V:内存地址存放的实际值，O：预期的值(旧值)，N：更新后的新值，如果V和O相等就说明没有被其它线程改过，可以把N赋给V。反之就不能更新N给V。当多个线程使用CAS操作一个变量时，只有一个线程会成功，并更新成功，其余会失败。
+经典的ABA问题就是，比如一个旧值A变成了B，然后变成了A，刚好在做CAS时检查发现旧值并没有变化依然为A，但是实际上的确发生了变化。解决方案可以沿袭数据库中常用的乐观锁方式，添加一个版本号可以解决，原来的变化路径A->B->A就变成了1A->2B->3C。
+2. 自旋时间过长？ 使用CAS时非阻塞同步，也就是说不会将线程挂起，会自旋（死循环）进行下一次尝试，如果自旋时间过长对性能是很大的消耗。
+3. 而synchronized采用的是悲观锁，就是所有的线程只有拿到锁才能执行临界区，否则就排队等待。
+4. synchronized在未优化前最主要的问题是： 在存在线程竞争的情况下会出现线程阻塞和唤醒带来的性能问题。
+
+
+Lock?
+1. Lock是手动获取锁，手动释放锁。比synchronized好，避免了死锁的出现。（前提是：把Lock释放锁的代码放在finally里面）
+1. Lock有读写两种锁，写锁才互斥，读锁不会互斥。设计了更加细粒度的锁，这一点也比synchronized好。
+1. 默认情况下是不公平锁，往构造器里传递一个true即可表示为公平锁。
+1. new ReentrantReadWriteLock().writeLock().lock();//取到写锁
+1. new ReentrantReadWriteLock().writeLock().ubLock();//释放写锁
+
+1. new ReentrantReadWriteLock().readLock().lock();//取到读锁
+1. new ReentrantReadWriteLock().readLock().unLock();//释放读锁
+
+写写互斥，读写互斥，读读不互斥，注意Lock一般设置为类成员变量，这样对所有的对象都能起作用，否则会产生多把锁。则失去了Lock应该发生的功效。读写锁的拆分是为了提高并发性。
+关于对读写互斥的理解：首先只要你的Lock是类变量（不考虑分布式的情况），那么如果使用了加了写锁的地方，就会产生写写互斥。如果同时调用加了读锁的地方，就不会产生互斥，但是如果一个线程调用了读锁，另一个线程在使用写锁，那么这个读线程就会等待写锁释放完毕，才有可能获取读锁。
+
+尽量使用Lock，最好不要使用synchronized，优势显而易见。
+
+### Runnable和Callable的区别？
+Callable的call方法可以返回值和抛出异常，Callable可以返回装载有计算结果的Future对象。
+实现Callable接口，重写call方法，首先Callable规定的方法是call(),  而Runnable规定的run方法；其次，Callable的任务执行后可返回值，而Runnable是不能返回值；然后call方法可抛出异常，而run方法是不能抛出异常的；最后运行Callable任务可以拿到Future对象。
+
+
+
+
+
+
+
+
+
+
 
 
 
