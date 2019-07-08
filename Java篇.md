@@ -457,7 +457,9 @@ public class TestO implements Callable {
 1. 虚拟机在执行过程中，要分配内存创建对象。当这些对象过时无用了，必须要自动清理这些无用的对象。清理对象回收内存的任务由垃圾收集器负责。
 
 
-
+### 可重入锁
+线程可以进入任何一个它已经拥有的锁所同步着的代码
+synchronized和ReentantLock是java中常用的可重入锁
 
 
 
