@@ -106,7 +106,7 @@ API（通过countdownlatch设置阻塞的线程数量，然后当每个线程执
 
 ### cyclicBarrier:
 定义,例如，每个线程都要执行写和读，需求必须是写完才能读，那么，所有的线程就必须设置一个阻塞（await），
-等待所有线程的读执行完后，再继续执行读的操作。
+等待所有线程的写执行完后，再继续执行读的操作。
 高级用法：可以通过增加cyclicbarrier的构造参数Runnable，定义一个await之后执行run的方法，由离await最近的线程执行。
 cyclicBarrier可以重用，而countdownlatch不可以。因为cyclicbarrier不会减少阻塞线程的数量，而countdownlatch却由于countdown减少了阻塞值，所以不可以重用。
 
