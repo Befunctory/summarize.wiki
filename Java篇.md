@@ -462,7 +462,8 @@ public class TestO implements Callable {
 synchronized和ReentantLock是java中常用的可重入锁
 
 
-
+## QPS
+query per second:是对一个特定的服务器在规定时间内所处理流量多少的衡量标准。
 
 
 
