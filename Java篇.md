@@ -466,7 +466,8 @@ synchronized和ReentantLock是java中常用的可重入锁
 query per second:是对一个特定的服务器在规定时间内所处理流量多少的衡量标准。
 
 
-
+## 为什么说HashMap是线程不安全的？
+首先HashMap(JDK1.7)是采用数据加链表的方式存储数据，HashMap是根据key的hashcode决定数据存放的位置（也就是数组下表的位置），当key不同，但是hashcode却相同的时候，就会产生链表，根据key查找的时候就会一个一个挨着去遍历（这就是为什么链表越长，查询时间越长的原因）。当在多线程的情况下，如果多个线程同时往hashmap里添加hashcode相同key不相同的数据，那么就会造成数据会被替换掉。（而在单线程的情况下，会生成链表）。如果在addEntry的时候，加上同步锁（Lock或Synchronized）就可以解决这种情况。
 
 
 
