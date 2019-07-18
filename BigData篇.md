@@ -40,7 +40,8 @@ a periodic checkpoint even if the fs.checkpoint.period hasn't expired.
 (达到设置的日志大小，马上触发checkpoint,即使没有达到间隔时间)
 
 
-
+### maptask和reducetask
+首先有多少个切片，就会有多少个maptask,计算的方法（数据源的大小/128M,向上取整）
 
 
 
