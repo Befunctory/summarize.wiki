@@ -9,3 +9,99 @@
 
 2.reduce端的shuffle主要包括三个阶段，copy，sort(merge)和reduce。首先要将map端产生的输出文件拷贝到Reduce端，但每个reducer如何知道自己应该处理那些数据？因为map端进行partition的时候，实际上就相当于指定了每个reducer要处理的数据(partition就对应了Reducer)，所以Reducer在拷贝数据的时候只需拷贝与自己对应的partition中的数据即可。每个Reducer会处理一个或多个partition，但需要将自己对应的partition中的数据从每个map的输出结果中拷贝过来。接下来就是sort阶段，也成为merge阶段，因为这个阶段的主要工作是执行了归并排序。从map端拷贝到reduce端的数据都是有序的，所以很适合归并排序，最终在reduce端生成一个较大的文件作为reduce的输入。最后就是reduce的过程，在这个过程中产生了最终的输出结果，并将其写到HDFS上。
 
+
+### namenode、secondarynamenode与datanode
+【namenode】
+接收用户操作请求，维护文件系统的目录结构，管理文件与block之间的关系，namenode支持对HDFS中的目录、文件和块做类似文件系统的创建、修改、删除、列表文件和目录等基本操作。块存储管理，在整个HDFS集群中有且只有一个处于active状态的namenode节点，该节点负责对这个命名空间(HDFS)进行管理。
+
+【datanode】
+存储文件 文件被分成block存储在磁盘上，为保证数据安全，文件会有多个副本，namenode和client的指令进行存储或检索block，并且周期性的向namenode节点报告它存了哪些文件的block
+
+【secondarynamenode之checkpoint】
+namenode启动流程和元数据的合并流程
+1.namenode的元数据信息先往edits文件中写，当edits文件达到一定的阈值(3600秒或大小到64M)的时候，会开启合并的流程。
+合并的流程：
+1. 当开始合并的时候，secondarynamenode会把edits和fsimage拷贝到自己服务器所在的内存中，开始合并，合并生成一个名为fsimage.ckpt的文件。
+1. 将fsimage.ckpt文件拷贝到namenode上，成功后，再删除原有的fsimage，并将fsimage.ckpt文件重命名为fsimage.
+1. 当secondarynamenode将edits文件拷贝走之后，namenode会立刻生成一个edits.new文件，用于记录新来的元数据，当合并完成之后，原有的edits文件才会被删除，并将edits.new文件重命名为edits文件，开启下一轮流程。
+
+
+设置checkpoint的触发条件
+==core-site.xml===
+fs.checkpoint.period
+3600
+The number of seconds between two periodic checkpoints.
+(两个检查点之间的间隔时间)
+
+fs.checkpoint.size
+67108864
+the size of the current edit log (in bytes) that triggers
+a periodic checkpoint even if the fs.checkpoint.period hasn't expired.
+(达到设置的日志大小，马上触发checkpoint,即使没有达到间隔时间)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
