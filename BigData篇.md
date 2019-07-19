@@ -46,7 +46,12 @@ a periodic checkpoint even if the fs.checkpoint.period hasn't expired.
 ### maptask和reducetask
 首先有多少个切片，就会有多少个maptask,计算的方法（数据源的大小/128M,向上取整）
 
+### yarn集群
+1. ApplicationMaster和ResourceManager是YARN最重要的两个组件
+1. resourceManager(和nameNode待在一起):处理客户端请求，启动/监控ApplicationMaster,监控nodeMannger，资源分配与调度
+1. nodeManager(和dataNode待在一起):单个节点上的资源管理和任务管理，处理来自ResourceManager的命令，处理来自ApplicationMaster的命令
 
+![yarn流程](https://img-blog.csdnimg.cn/2019011523391075.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzIzMTYwMjM3,size_16,color_FFFFFF,t_70)
 
 
 
