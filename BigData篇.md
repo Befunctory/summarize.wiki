@@ -12,6 +12,9 @@
 
 ### namenode、secondarynamenode与datanode
 【namenode】
+1. fsimage(元数据信息)：文件目录结构，block和文件的映射关系
+1. edits:操作日志
+
 接收用户操作请求，维护文件系统的目录结构，管理文件与block之间的关系，namenode支持对HDFS中的目录、文件和块做类似文件系统的创建、修改、删除、列表文件和目录等基本操作。块存储管理，在整个HDFS集群中有且只有一个处于active状态的namenode节点，该节点负责对这个命名空间(HDFS)进行管理。
 
 【datanode】
