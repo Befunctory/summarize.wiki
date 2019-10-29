@@ -102,7 +102,7 @@ Cglib是一个强大的、高性能、高质量的代码生成类库。它可以
 
 CGLIB代理实现：
 实现MethodInterceptor接口的interceptor方法后，所有生成的代理方法都调用这个方法。intercept方法的具体参数有：（method 目标方法实例 
-）
+()）
 
 
 
