@@ -97,22 +97,117 @@
  * 实现InvocationHandler 接口，对目标接口声明的所有方法进行统一的处理
  * 调用Proxy的静态方法，创建代理类和生成相应的代理对象。
 
+`public class JdkInvoactionHandler implements InvocationHandler {`
+
+    `/**`
+     `* 代理的目标对象`
+     `*/`
+    `public Object target;`
+
+
+    `public JdkInvoactionHandler(Object target) {`
+        `this.target = target;`
+    `}`
+
+
+    `@Override`
+    `public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {`
+
+        `System.out.println(">>>日志收集开始");`
+
+        `Object result = method.invoke(target, args);`
+
+        `System.out.println(">>>日志收集结束");`
+        `return result;`
+    `}`
+
+
+    `/**`
+     `* 获取代理对象的接口`
+     `* @param <T>`
+     `* @return`
+     `*/`
+    `public <T> T getProxy() {`
+
+        `return (T) Proxy.newProxyInstance(target.getClass().getClassLoader(), target.getClass().getInterfaces(), this);`
+    `}`
+
+
+`}`
+
+
+main实现
+
+
+`        JdkInvoactionHandler jdkInvoactionHandler = new JdkInvoactionHandler(new OrderServiceImpl());`
+
+        `OrderService proxy = jdkInvoactionHandler.getProxy();`
+
+        `proxy.order();`
+
+
+
+
 * CGLIB动态代理
 Cglib是一个强大的、高性能、高质量的代码生成类库。它可以在运行期间扩展JAVA类与实现JAVA接口。其底层实现是通过ASM字节码处理框架来转换字节码并生成新的类。大部分功能实际上是ASM所提供的，cglib只是封装了ASM，简化了ASM操作，实现了运行期间生成新的class.
 
 CGLIB代理实现：
 实现MethodInterceptor接口的interceptor方法后，所有生成的代理方法都调用这个方法。intercept方法的具体参数有：（method 目标方法实例 
-()）
+(通过反射获取的目标方法实例)；args 目标方法的参数；proxy 代理类的实例）
+
+`public class CglibMethodInterceptor implements MethodInterceptor {`
+    `@Override`
+    `public Object intercept(Object o, Method method, Object[] args, MethodProxy methodProxy) throws Throwable {`
+
+        `System.out.println("cglib>>>日志开始收集");`
+
+        `Object result = methodProxy.invokeSuper(o, args);`
+
+        `System.out.println("cglib>>>日志收集结束");`
+
+
+        `return result;`
+    `}`
+`}`
+
+
+
+main方法调试
+
+`//cglib动态代理的实现方式`
+        `System.setProperty(DebuggingClassWriter.DEBUG_LOCATION_PROPERTY, "D:\\code_temp");`
+
+        `CglibMethodInterceptor cglibMethodInterceptor = new CglibMethodInterceptor();`
+
+        `Enhancer enhancer = new Enhancer();`
+
+        `//设置代理类的父类`
+        `enhancer.setSuperclass(OrderServiceImpl.class);`
+
+        `//设置回调对象`
+        `enhancer.setCallback(cglibMethodInterceptor);`
+
+        `//创建代理对象`
+        `OrderServiceImpl orderServiceImpl = (OrderServiceImpl) enhancer.create();`
+
+
+        `orderServiceImpl.order();`
+
+
+
+### 静态代理与动态代理的区别
+
+静态代理需要自己写代理类，而动态代理不需要写代理类。
+
+
+### JDK动态代理与CGLIB动态代理实现的区别
+JDK的动态代理使用Java 的反射技术生成动态代理类，只能代理实现了接口的类，没有实现接口的类不能实现动态代理。
+
+CGLIB动态代理，运行时动态的生成一个被代理的子类(通过ASM字节码处理框架实现)，子类重写了被代理类中所有非final方法，在子类中采用方法拦截的技术拦截所有父类方法的调用，不需要被代理类对象实现接口，从而CGLIB动态代理效率比Jdk动态代理反射技术效率要高。
 
 
 
 
-
-
-### 优点
-
-
-
-### 缺点
+ 
 
 
