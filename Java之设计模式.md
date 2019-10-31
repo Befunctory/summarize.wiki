@@ -240,6 +240,85 @@ CGLIB动态代理，运行时动态的生成一个被代理的子类(通过ASM�
 
 
 
+## 适配器模式
+
+定义：将一个系统的接口转换成另一种形式，从而使原来不能直接调用的接口变得可以调用。
+
+白话文：现实生活中适配器的例子，苹果手机的耳机转换器，一头是方孔，一头是圆孔。
+
+适配器模式角色划分(涉及到3个角色)：
+1. 源(Adaptee):需要被适配的对象或类型，旧版本或者苹果手机插口
+1. 适配器(Adapter):连接源和目标的中间对象，相当于插头转换器，新版本与老版本能够实现兼容
+1. 目标(target):期待得到的目标。新版本或者圆头耳机。
+
+适配器模式包括3中形式：类适配器模式、对象适配器模式、接口适配器模式。
+
+实现方式：前提条件，对旧接口不进行改造，但是又需要实现新的业务需求，这时使用适配器实现新的接口并且继承旧接口实现方法，这样就把旧接口适配到了适配器里，同时又可以调用其它的业务逻辑实现。(既支持了旧接口功能不改变又能扩展新的功能)
+
+
+### 优点
+更好的复用性、更好的扩展性。
+
+### 缺点
+系统里使用太多的适配器会让系统非常零乱。会经常出现明明调用的是A接口缺被适配到了B接口。
+
+## 单例模式
+
+保证在同一个JVM中只有一个实例(幂等性)
+
+适用场景：数据库连接池管理等类似的重量级资源
+
+饿汉：直接使用static初始化一个对象，优点：只会被初始化依次，线程安全 缺点：如果使用过多的static会在程序启动的时候增加过多的时间，并且耗费更多的内存。
+
+静态内部类：和饿汉类似，但是把初始化对象放在了程序需要使用的时候，解决了饿汉的弊端，又集成了饿汉的优点。
+
+懒汉：通过类似getInstance()方法获取对象，对这个方法加上synchorized就是线程安全的，不加就是非线程安全的。缺点：多线程情况下会发生阻塞，浪费过多的等待时间。这就属于典型的一刀切现象，不管单例对象是否存在，都需要获取锁。
+
+双重检验锁(Double Check Lock)：把锁放在具体线程不安全的代码上。如果单例对象不存在，那么就在初始化单例对象的时候加锁，如果单例对象已经存在，那么直接返回对象，解决了懒汉的一刀切现象。
+
+spring容器：直接获取一个单例对象。
+
+
+使用反射破解类的私有构造函数不能被初始化：
+ Constructor<Test11> constructor = Test11.class.getDeclaredConstructor();
+        constructor.setAccessible(true);
+如何防止对象被破解：
+
+    private Test11() throws Exception {
+        if (test11 != null) {
+            throw new Exception("自定义异常");
+        }
+        System.out.println("初始化对象");
+    }
+
+
+使用序列化技术也可以破解单例对象。
+
+//把一个java文件写道磁盘里面去
+Singleton instance = Singleton.getInstance();
+FileOutputStream fos = new FileOutputStream("E:\\code\\Singleton.obj");
+ObjectOutputStream oos = new ObjectOutputStream(fos);
+oos.writeObject(instance);
+oos.flush();
+oos.close();
+
+//从磁盘里面读取这个文件，并且创建一个对象
+FileInputStream fis = new FileInputStream("E:\\code\\Singleton.obj");
+ObjectInputStream ois = new ObjectInputStream(fis);
+Singleton singleton2 = (Singleton) ois.readObject();
+System.out.println(singleton2==instance)
+
+
+枚举：最安全的单例对象。
+1. 枚举底层就是一个类
+1. 枚举没有无参构造函数
+1. 使用java的反射技术，以下为newInstance()源码
+
+if ((clazz.getModifiers() & Modifier.ENUM) != 0)
+            throw new IllegalArgumentException("Cannot reflectively create enum objects");
+
+从代码可以得出，不能反射一个Enum的object.所以得出-->枚举能够绝对有效的防止实例化多次,和防止反射和序列化破解。
+
 
 
 
