@@ -524,6 +524,10 @@ ClassLoader.loadClass():只干一件事情，就是将.class文件加载到jvm�
 双亲委派模型的意义：
 
 
+使用Spring自带的注解开启异步执行
 
+在需要异步执行的方法上加上：@Async
+
+在启动类(SpringBoot)上加上：@EnableAsync
 
 
