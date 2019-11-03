@@ -6,3 +6,77 @@
 4. 创建SqlSession
 5. 通过SqlSession获取mapper接口(使用JDK动态代理)
 6. 执行mapper接口的某个方法(使用JDK动态代理)
+
+###  相关类的作用
+1. DataSource:存放mysql的连接信息
+2. XMLConfigurationBuilder:存放数据源和所有的mapper文件(类似@MapperScan注解的作用)
+3. BaseExecutor:存放一级缓存使用的Map(成员变量)
+4. MapperStatement:存放需要执行的SQL语句，以及SQLType(eg:select,update,delete,insert)，查询SQL的参数，SQL需要返回的什么对象。
+5. PreparedStatement：SQL语句被预编译并存储在该对象中，然后可以使用此对象多次高效的执行该语句。
+6. ResultSet：返回查询结果集
+
+## mybatis动态代理的说明
+使用的是JDK动态代理(面向接口开发的)
+` public Object invoke(Object proxy, Method method, Object[] args)`
+
+method为你具体执行的方法(eg:public abstract com.lx.extmybatis.entity.UserEntity 
+                          com.lx.extmybatis.mappers.UserMapper.selectUser2(java.lang.String))
+
+args代表执行该方法时传递的参数(eg:![1]([图片]))
+
+
+
+### Mybaties的一级缓存和二级缓存
+1. 一级缓存
+mybaties的一级缓存是SqlSession级别的缓存，在操作数据库的时候需要先创建SqlSession会话对象，在对象中有一个HashMap用于存储缓存数据，此HashMap是当前会话对象私有地，别的SqlSession会话对象无法访问。
+
+具体流程：第一次执行select完毕会将查到的数据写入SqlSession内的HashMap中缓存起来，第二次执行select会从缓存中查数据，如果select相同且传的参数一样，那么就能从缓存中返回数据，不用去查询数据库，提高了效率。
+
+注意事项：
+
+如果SqlSession执行了DML操作(insert,update,delete),并commit了，那么mybatis就会清空当前SqlSession缓存中的所有数据，这样可以保证缓存中的数据永远和数据库的一致，避免出现脏读。
+
+当一个SqlSession结束后那么它里面的一级缓存也就不存在了，mybatis默认是开启一级缓存的，不需要配置。
+
+mybatis的缓存是基于[namespace:sql语句:参数]为KEY来进行缓存的。
+
+服务器集群的时候，每个SqlSession有自己独立的缓存，相互之间不存在共享，所以在服务器集群的时候容易产生数据冲突问题。(eg:在AB两台服务器分别执行同一个SQL语句，此时缓存一致，如果这时，在A服务器执行DML语句，则A服务器缓存被清除，再次执行相同的SQL语句分别访问AB两台服务器，则此时B服务器的缓存数据还是历史数据，这时出现了数据不一致的情况)
+
+### 如何禁止一级缓存
+1. 开启二级缓存
+2. 使用SqlSession强制清除缓存
+3. 创建新的sqlSession连接
+
+### 二级缓存
+利用第三方存储，例如redis,echache等实现缓存。并且是可以支持分布式缓存共享。
+
+#### 一级缓存与二级缓存的区别
+一级缓存的作用域在于同一个SqlSession级别，多个SqlSession缓存不会共享。而二级缓存是mapper级别的，只要访问的SQL以及参数相同，那么该缓存可被共享。
+
+## MybatisMapper SQLSession源码分析
+### SqlSession的作用
+sqlSession提供select/insert/update/delete方法，每个线程都有它自己的SqlSession实例。SqlSession 的实例不是线程安全的，因此是不能被共享的。
+
+### Executor执行器原理分析
+1. SimpleExecutor:默认的Executor，每个SQL执行时都会创建新的statement
+2. ResuseExecutoe:相同的SQL会复用statement
+3. BatchExecutor:用于批处理的Executor
+4. CachingExecutor:可缓存数据的Executor,用代理模式包装了其它类型的Executor
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
