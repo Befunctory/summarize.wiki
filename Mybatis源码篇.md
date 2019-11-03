@@ -17,6 +17,7 @@
 
 ## mybatis动态代理的说明
 使用的是JDK动态代理(面向接口开发的)
+
 ` public Object invoke(Object proxy, Method method, Object[] args)`
 
 method为你具体执行的方法(eg:public abstract com.lx.extmybatis.entity.UserEntity 
