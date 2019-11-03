@@ -24,6 +24,8 @@ method为你具体执行的方法(eg:public abstract com.lx.extmybatis.entity.Us
 
 args代表执行该方法时传递的参数(eg:![1]([图片]))
 
+然后再通过SqlSession调用查询方法(非SelectOne方法都走SelectList方法)返回查询结果
+
 
 
 ### Mybaties的一级缓存和二级缓存
