@@ -51,6 +51,31 @@ mybatis的缓存是基于[namespace:sql语句:参数]为KEY来进行缓存的。
 ### 二级缓存
 利用第三方存储，例如redis,echache等实现缓存。并且是可以支持分布式缓存共享。
 
+### 如何实现二级缓存？
+以下是伪代码
+
+第一步自定义一个缓存类，实现ibatis的Cache接口
+`public class MybatisRedisCache implements Cache ****`
+
+第二步，需要集成二级缓存的Mapper加上这个注解
+`@CacheNamespace(implementation = MybatisRedisCache.class)`
+`public interface ChannelMapper***`
+
+第三步，启动类开启二级缓存
+`@EnableCaching`
+`public class OrderApp {`
+
+
+### 注意
+mybatis中，只要发生了commit，就会clear Cache.
+
+` public void commit() {`
+        `if (this.clearOnCommit) {`
+            `this.delegate.clear();`
+        `}`
+
+delegate=com.lx.mybatis_second_cache.cache.MybatisRedisCache
+
 #### 一级缓存与二级缓存的区别
 一级缓存的作用域在于同一个SqlSession级别，多个SqlSession缓存不会共享。而二级缓存是mapper级别的，只要访问的SQL以及参数相同，那么该缓存可被共享。
 
