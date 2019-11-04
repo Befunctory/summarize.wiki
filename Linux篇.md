@@ -44,6 +44,8 @@ centos下找到这个文件： `/etc/rc.d/rc.local`
 
 ## docker创建redis容器
 
+docker pull redis
+
 在 /docker/redis 下创建 run.sh 
 
 将 
