@@ -42,8 +42,17 @@ centos下找到这个文件： `/etc/rc.d/rc.local`
 往这个文件写入你要执行的脚本。
 （遇到的问题，当我配置hadoop的start-all.sh在rc.local中启动时，centos的/var/log/messages系统核心日志文件总是提示找不到start-all.sh这个命令，后来用hadoop的sbin下start-all.sh命令替换，就能成功启动，原因可能是linux在启动系统中，还未加载完某些配置，所以使用相对路径的命令不能成功启动，所以记住，在配置开机自动启动的命令时，最好用绝对路径）
 
+## docker创建redis容器
 
+在 /docker/redis 下创建 run.sh 
 
+将 
+#!/bin/sh
+docker run -p 6379:6379 --privileged=true --name redis -e TZ="Asia/Shanghai" -v $PWD/data:/data  -d redis  --requirepass "123456" --appendonly yes
+
+拷入run.sh
+
+执行  sh run.sh   docker中的redis创建成功 (密码为123456) 
 
 
 
