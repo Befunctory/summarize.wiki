@@ -32,7 +32,36 @@ syn:建立连接  ack:确认标志  fin:终止标志
 
 
 
-## Socket 服务端与客户端 进行通信
+### Socket 服务端与客户端 进行通信
+1. 创建服务端：new ServerSocket()，绑定IP地址和端口号：serverSocket.bind()，接收客户端请求：serverSocket.accept(),获取客户端的输出流：accept.getOutPutStream();
+2. 创建客户端：new Socket(),绑定IP地址和端口号：socket.connect(),获取服务端的输出流：socket.getOutPutStream().
+
+### 长连接与短连接的区别
+1. Http协议1.0：规定客户端与浏览器保持短暂的连接，服务器完成数据传输之后就会立马关闭连接。
+2. Http协议1.1：Http协议从1.1开始就支持长连接，
+
+
+### Linux的五种IO模型
+
+同步：程序从上往下执行
+
+异步：重新开启一个新分支去执行任务
+
+1. 阻塞IO(blocking IO)
+2. 非阻塞IO(nonblocking IO)
+3. IO复用(select和poll)
+4. 信号驱动IO(signal driven IO)
+5. 异步IO(asynchrounous IO)
+
+前面四种都是同步IO，第五种是异步IO
+
+### BIO演变NIO的过程
+BIO是一个阻塞式的IO， 不能够支持并发访问，非常浪费CPU的资源。
+
+非阻塞IO:不管是否有获取到数据，都会立马获取结果，如果没有获取数据，那么就不间断的循环重试，所以整个程序不会出现阻塞。
+
+
+
 
 
 
