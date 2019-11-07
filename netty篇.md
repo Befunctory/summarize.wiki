@@ -86,6 +86,16 @@ Selector可以称作为选择器，也可以把它叫做多路复用器，可以
 
 注意：windows系统没有epoll,只有Linux系统才有epoll
 
+## Netty框架
+### 不选择使用java原生NIO编程的原因
+ NIO的类库和API复杂，需要具备其它额外技能做铺垫(Java多线程，NIO编程涉及到Reactor模式)、不可靠，工作量和难度非常大，JDK臭名昭著的eploll BUG 导致Selector做空轮询，最终导致CPU100%。
+
+### 为什么选择使用Netty框架
+API简单，开发门槛低，功能强大，预置了多种编码 解码 功能，支持多种主流协议，定制能力强，可以通过ChannelHandler对通信框架进行灵活的扩展。性能高，稳定，成熟，社区活跃，按本迭代周期短。
+
+
+### 利用 netty+zookepper实现RPC功能
+
 
 
 
