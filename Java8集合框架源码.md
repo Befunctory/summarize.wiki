@@ -112,8 +112,17 @@ eg:
 2. hash冲突指的是，存放key的hashCode一样，equals不一样。index冲突指的是，根据key的hashCode进行移位运算得到的index(数组索引)一样。
 3. 如果index冲突过多，会造成链表过长，查询效率会降低(在JDK1.7中，获取index的算法得到的结果比较离散，意思就是各个链表的长度差距不会太大)
 4. 加载因子(loadFactor=0.75),默认容量(DEFAULT_CAPACITY_SIZE=16),数组容量达到(loadFactort*DEFAULT_CAPACITY_SIZE=12)后会进行扩容。(newCap=oldCap << 1)新的容量为旧容量的两倍。
+
+注意，为什么loadFactor=0.75,而不是其它？
+
+加载因子表示Hash表中元素的填满程度。加载因子越大，填满的元素越多，空间利用率越高，冲突的机会加大了。加载因子越小，填满的元素越少，冲突的机会越小，但空间浪费多了。
+
 5. 致命BUG，多线程情况进行扩容会形成闭环。原因：JDK1.7 中，hashMap对链表中的数据插入采用的是头部插入法，也就是链表最前面节点的数据是最新的，在进行扩容的时候，会重新计算index(hashCode不会改变)，当HashMap把oldTab的数据移动到newTab里去的时候，源码是直接修改OldEntry对象指向的下一个Entry的指针，那么假如有另一个线程也在修改，就会形成闭环。
 6. 如果key=null,那么index=0,所以key为null存储在第一个数组。
+
+## JDK1.8 HashMap
+1. 使用数组+(链表或红黑树)组成。
+2. 解决了JDK1.7中扩容出现的闭环问题，采用的尾部插入法。
 
 ## HashSet 
 1. 基于HashMap实现的，继承了HashMap的特点，value为一个没有用的占位符。
@@ -129,7 +138,8 @@ eg:
 1. 包装HashTable而成
 2. 采用分片锁，默认容量为16个HashTable的数组，根据key的hashCode对数组长度取模，大大降低了多线程情况下阻塞的发生。
 
-
+## JDK1.8 ConcurrentHashMap
+1. 删除分布式锁技术，改用CAS无锁机制+synchorized,锁的细粒度比JDK1.7更加精细。
 
 
 
