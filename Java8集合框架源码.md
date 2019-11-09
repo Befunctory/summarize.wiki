@@ -120,6 +120,18 @@ eg:
 
 
 
+## HashTable
+1. 和HashMap类似，只不过不能存key为null,如果key为null会返回空指针。
+2. put,remove,get方法均加了synchorized关键字。多线程下会阻塞。
+
+
+## JDK1.7  ConcurrentHashMap
+1. 包装HashTable而成
+2. 采用分片锁，默认容量为16个HashTable的数组，根据key的hashCode对数组长度取模，大大降低了多线程情况下阻塞的发生。
+
+
+
+
 
 
 
