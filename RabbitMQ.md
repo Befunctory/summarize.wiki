@@ -29,9 +29,9 @@ Kafka:
 公平消费：每个消费者可消费消息的数量根据处理能力进行分配，设置basicQos和手动回执ACK确认消息即可实现。
 
 ### 交换机的四种类型
-Direct exchange(直连交换机):是根据消息携带的路由键将消息投递给对应的队列。
-Fanout exhcange(扇形交换机):将消息路由绑定到它身上所有的队列。
-Topic exchange(主题交换机)和Header exchange(头交换机)由扇形交换机改造而成，只做了解。
+1. Direct exchange(直连交换机):是根据消息携带的路由键将消息投递给对应的队列。
+1. Fanout exhcange(扇形交换机):将消息路由绑定到它身上所有的队列。
+1. Topic exchange(主题交换机)和Header exchange(头交换机)由扇形交换机改造而成，只做了解。
 
 
 
