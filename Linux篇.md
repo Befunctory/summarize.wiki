@@ -59,6 +59,13 @@ docker run -p 6379:6379 --privileged=true --name redis -e TZ="Asia/Shanghai" -v 
 
 执行  sh run.sh   docker中的redis创建成功 (密码为123456) 
 
+## docke安装rabbitMq
+
+拉取镜像文件
+docker pull rabbitmq
+
+根据下载的镜像创建和启动容器
+docker run -d --name rabbitmq3.7.7 -p 5672:5672 -p 15672:15672 -v `pwd`/data:/var/lib/rabbitmq --hostname myRabbit -e RABBITMQ_DEFAULT_VHOST=my_vhost  -e RABBITMQ_DEFAULT_USER=admin -e RABBITMQ_DEFAULT_PASS=admin df80af9ca0c9
 
 
 
