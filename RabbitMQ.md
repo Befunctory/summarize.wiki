@@ -44,6 +44,11 @@ Kafka:
 解决方案：
  1. AMQP 事务机制
  2. Confirm模式
+SpringBoot中配置：
+1. AcknowledgeMode.NONE：自动确认
+1. AcknowledgeMode.AUTO：根据情况确认
+1. AcknowledgeMode.MANUAL：手动确认
+自动确认与手动确认模式不同，这种模式可以提供吞吐量，但是如果消费者的TCP连接或信道在超过投递之前关闭，该信息会丢失。
 
 事务模式：
 1. txSelect 将当前channel设置为transactional模式
