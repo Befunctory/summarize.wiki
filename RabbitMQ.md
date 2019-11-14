@@ -53,7 +53,7 @@ SpringBoot中配置：
 
 生产者：实现RabbitTemplate.ConfirmCallback接口确认消息是否已正确发送到Broker服务器，如未正确到达，则应该重新发送。
 
-消费者：通过ack或nack确认消息是否已被正确消费。只有当消息被正确消费，消息才会充queue中移除。
+消费者：通过basicAck或basicNack确认消息是否已被正确消费。只有当消息被正确消费，消息才会充queue中移除。
 
 事务模式：
 1. txSelect 将当前channel设置为transactional模式
