@@ -44,6 +44,7 @@ Kafka:
 解决方案：
  1. AMQP 事务机制
  2. Confirm模式
+
 SpringBoot中配置：
 1. AcknowledgeMode.NONE：自动确认
 1. AcknowledgeMode.AUTO：根据情况确认
