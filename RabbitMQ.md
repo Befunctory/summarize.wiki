@@ -51,6 +51,10 @@ SpringBoot中配置：
 1. AcknowledgeMode.MANUAL：手动确认
 自动确认与手动确认模式不同，这种模式可以提供吞吐量，但是如果消费者的TCP连接或信道在超过投递之前关闭，该信息会丢失。
 
+生产者：实现RabbitTemplate.ConfirmCallback接口确认消息是否已正确发送到Broker服务器，如未正确到达，则应该重新发送。
+
+消费者：通过ack或nack确认消息是否已被正确消费。只有当消息被正确消费，消息才会充queue中移除。
+
 事务模式：
 1. txSelect 将当前channel设置为transactional模式
 1. channel.txSelect()声明启动事务模式
