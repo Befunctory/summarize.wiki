@@ -46,9 +46,11 @@ Kafka:
  2. Confirm模式
 
 事务模式：
-txSelect 将当前channel设置为transactional模式
-txCommit 提交当前事务
-txRollBack 事务回滚
+1. txSelect 将当前channel设置为transactional模式
+1. channel.txSelect()声明启动事务模式
+1. channel.txComment()提交事务
+1. channel.txRollback()回滚事务
+
 
 ### RabbitMQ 消息重试机制
 消费者获取到消息后，调用第三方接口出现异常，需要重试。
