@@ -149,6 +149,12 @@ old 区:cms,serial old,parallel old
 1. 虚引用:Object o=new Object();  o=null 提醒GC来回收这个对象.
 
 
+## Java内存模型
+JAVA内存模型(Java Memory Model JMM):就是一种符合内存规范的,屏蔽了各种硬件和操作系统的访问差异的,保证了Java程序在各种平台下的访问都能保证效果一致的机制和规范.
+原子性:是指在一个操作中,CPU不可以中途暂停然后再调度,既不被中断操作,要不执行完成,要不就不执行.Java中使用synchroized来保证方法和代码块内的操作都是原子性的.
+可见性:是指当多个线程访问同一个变量的时,一个线程修改了这个变量的值,其它线程能够立即看到修改后的值.可以使用volatile来保证多线程操作时变量的可见性.
+有序性:即程序执行的顺序按照代码的先后顺序执行.使用synchronized和volatile来保证多线程之间的操作有序性.volatile关键字会禁止指令重排,synchronized关键字可以保证同一时刻只允许一条线程操作.
+
 
 
 
