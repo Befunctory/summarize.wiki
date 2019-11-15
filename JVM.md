@@ -143,10 +143,10 @@ old 区:cms,serial old,parallel old
 打印dump文件,使用jvisualvm工具查看是那个线程,找到具体代码范围.
 
 ### Java中有哪些引用类型
-强引用:Object o=new Object(); GC不会去回收强引用对象
-软引用:SoftReference 当堆内存占满的时候就会回收这里面的对象(用来做缓存)
-弱引用:weakReference 只能存在于下一次GC之前,发生minorGC majorGC就会被回收.
-虚引用:Object o=new Object();  o=null 提醒GC来回收这个对象.
+1. 强引用:Object o=new Object(); GC不会去回收强引用对象
+1. 软引用:SoftReference 当堆内存占满的时候就会回收这里面的对象(用来做缓存)
+1. 弱引用:weakReference 只能存在于下一次GC之前,发生minorGC majorGC就会被回收.
+1. 虚引用:Object o=new Object();  o=null 提醒GC来回收这个对象.
 
 
 
