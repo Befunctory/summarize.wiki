@@ -44,22 +44,34 @@ Renew:服务续约
 Eureka客户会每隔30秒发送一次心跳来续约,通过续约来告知Eureka Server该Eureka客户依然存在,没有出现问题.正常情况下,如果Eureka Server在90 秒没有收到Eureka客户的续约,它会将实例从其注册表中删除.
 
 Fetch Registries:获取注册列表信息
-Eureka 客户端从服务器获取注册表的信息,并将其缓存到本地.客户端使用该信息查找其他服务,从而进行远程调用.该注册表信息
+Eureka 客户端从服务器获取注册表的信息,并将其缓存到本地.客户端使用该信息查找其他服务,从而进行远程调用.该注册表信息定期(每30秒钟)更新一次.每次返回注册列表信息可能与Eureka客户端的缓存信息不同,Eureka客户端自动处理.如果由于某种原因导致注册列表信息不能及时匹配,Eureka则会获取重新获取整个注册表信息.Eureka服务器缓存注册表信息,整个注册表以及每个应用程序的信息进行了压缩,压缩的内容和每压缩的内容完全相同.Eureka客户端和Eureka服务端可以使用JSON/XML格式进行通讯.在默认的情况下,Eureka客户端使用JSOn的方式来获取注册列表的信息.
 
+Cancel:服务下线
+Eureka客户端在关闭时向服务器发送取消请求.发送请求后,该客户端实例信息将从服务器实例注册表中删除.
 
-
-
+Eviction:服务剔除
+在默认的情况下,当Eureka客户端连续90秒没有向Eureka服务器发送服务续约,即心跳,Eureka服务器会将该服务实例从服务注册列表中删除,即服务踢出.
 
 
 
 ## Ribbon源码解析
+Ribbon中一个非常重要的组件LoadBalancerClient,它作为负载均衡的一个客户端.LoadBalancerClient是一个接口,继承了ServiceInstanceChooser,主要有一个方法choose,用来根据serviceId来获取ServiceInstance.LoadBalanceClient的实现类,这个类是非常重要的一个类,最终的负载均衡请求处理,由它来处理.
+
+RestTemplate是如何和Ribbon结合的?为什么在RestTemplate加一个注解@LoadBalancer就可以开启负载均衡?
+解密:LoadBalancerAutoConfiguration类,即LoadBalancer自动配置类,在该类中维护了一个被@LoadBalanced修饰的RestTemplate对象的List,增加了拦截器LoadBalancerInterceptor,用于实时拦截,在该类中实现负载均衡.
+
+## Feign源码解析
+feign是一个伪客户端,即它不做任何请求处理,Feign通过处理注解生成的request,从而实现简化HTTP API开发项目,开发人员可以使用注解的方式定制request api模版,在发送Http Request之前,feign通过处理注解的方式替换掉request模版中的参数,这种实现方式更为直接,可理解.
+通过包扫描注入FeignClient的bean,首先检查启动类配置上是否有@EnableFeignClients注解,如果有该注解,则开启包扫描.然后注入到IOC容器中,
+
+Client组件,非常重要,Feign最终发送request 请求以及接收response响应,都是由Client组件完成的.由HttpURLConnection实现网络请求,另外还支持HttpClient,OKHttp.
+
+feign的负载均衡是怎样实现的呢?
+向容器注入的是LoadBalancerFeignClient,即负载均衡客户端.最后Client被封装到LoadBalanceClient类,这个类结合Ribbon做到了负载均衡.
+
 
 
 ## Hystrix文档翻译
-
-
-## Feign源码解析
-
 
 ## Zuul源码解析
 
