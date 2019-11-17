@@ -92,17 +92,10 @@ feign的负载均衡是怎样实现的呢?
 
 
 
-
-
-
-
-
-
-
-
-
-
 ## Zuul源码解析
+在zuul中,整个请求的过程是这样的,首先将请求给zuulServlet处理,zuulServlet中有一个zuulRunner对象,该对象初始化了RequestContext,作为存储整个请求的一些数据,并被所有的zuulFilter共享.zuulRunner中还有FilterProcessor.FilterProcessor作为执行所有ZuulFilter的管理器.加载filter,有了这些Filter之后,zuulFilter首先执行的pre类型的过滤器,再执行route类型的过滤器,最后执行post类型的过滤器,如果在执行者这些过滤器有错误的时候则会执行error类型的过滤器,执行完这些过滤器,最终将请求的结果返回给客户端.
+### 如何在zuul上做日志处理
+由于zuul作为api网关,所有请求都经过这里,所以在网关上,可以做请求相关的日志处理.需要写一个ZuulFilter,它应该是在请求发送给客户端之前处理,并且在route过滤器路由之后,在默认的情况下,这个过滤器的order应该为500-1000之间,RequestContext,在请求的生命周期里,这个对象存储了整个请求的所有信息.
 
 
 
