@@ -28,11 +28,40 @@ Zuul不仅仅是路由,并且还能做过滤,做一些安全验证.
 1. run:过滤器的基本逻辑.
 
 
+## Spring Cloud Config
+在分布式系统中,由于服务数量居多,为了方便服务配置文件统一管理,实时更新,所以需要分布式配置中心组件.在SpringCloud中,有分布式配置中心组件Spring Cloud中,有分布式配置中心组件spring cloud config,它支持配置服务放在配置服务的内存中(即本地),支持放在远程Git仓库中.分为两个角色,一是config server,二是config client.
+
+## Spring CLoud Bus
+spring cloud bus将分布式节点用轻量的消息连接起来.它可以用于广播配置文件的更改或者服务之间的通讯,也可以用于监控.选择基于RabbitMQ实现.
+
+
+
+## Eureka源码解析
+Register:服务注册
+当Eureka客户端向Eureka Server注册时,它提供自身的元数据,比如IP地址,端口号,运行状况指示符URL,主页等.
+
+Renew:服务续约
+Eureka客户会每隔30秒发送一次心跳来续约,通过续约来告知Eureka Server该Eureka客户依然存在,没有出现问题.正常情况下,如果Eureka Server在90 秒没有收到Eureka客户的续约,它会将实例从其注册表中删除.
+
+Fetch Registries:获取注册列表信息
+Eureka 客户端从服务器获取注册表的信息,并将其缓存到本地.客户端使用该信息查找其他服务,从而进行远程调用.该注册表信息
 
 
 
 
 
+
+
+## Ribbon源码解析
+
+
+## Hystrix文档翻译
+
+
+## Feign源码解析
+
+
+## Zuul源码解析
 
 
 
