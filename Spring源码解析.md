@@ -23,6 +23,17 @@ Spring Web:集成了各种优秀的web层框架模块(Struts,SpringMVC)
 1. BeanFactory:管理IOC容器中的所有Bean
 1. FactoryBean:生产或修饰对象生成的工厂Bean.
 
+### SpringBean的生命周期
+1. 实例化Bean对象
+1. 设置对象属性
+1. 检查aware依赖
+1. postProcessBefore前置处理
+1. Application Aware
+1. initialization() 方法执行
+1. 自定义init方法执行
+1. postProcessAfter 后置处理
+1. 使用
+1. 销毁
 
 
 
