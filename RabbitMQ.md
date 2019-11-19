@@ -16,6 +16,19 @@ Kafka:
 1. 缺点：严格的顺序机制，不支持消息优先级，不利于平台迁移。
 
 
+### 投递消息与消费消息
+
+生产者-->封装发送message消息体
+Message message = MessageBuilder.withBody();
+rabbitTemplate.convertAndSend(queueName, message);
+
+消费者-->使用@RabbitListener注解监听队列,接受消息
+@RabbitListener(queues = "fanout_sms_queue")
+public void process(Message message, Channel channel)
+
+
+
+
 
 ### channel.basicQos(1) 同时需要设置 channel.basicConsume(*,false,*)
 指该消费者在接收到队列里的消息但没有返回确认结果之前，队列不会将新的消息分发给该消费者。队列中没有被消费者消费的消息不会被删除，还是存在于队列中。
