@@ -13,20 +13,27 @@
 
 
 ## redis 配置
+
 启动服务端
 1. cd redis/bin ./redis-server
+
 启动客户端
 1. ./redis-cli
+
 设置redis后台启动
 1. daemonize yes
+
 设置账号密码
 1. requirepass 123456
+
 客户端连接
 1. auth 123456
+
 设置redis允许IP访问
 1. 注释掉 bind 127.0.0.1
 1. protected-mode no ###允许外界访问
 1. redis 默认16个库
+
 redis数据结构
 1. String,Hash,List,Set,Sorted-Sets
 
