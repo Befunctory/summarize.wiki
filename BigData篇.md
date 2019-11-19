@@ -4,6 +4,22 @@
 1. 分布式：将一个业务拆分成多个子业务，分别部署在多个服务器上
 1. 集群：同一个业务，部署在多个服务器上
 
+### Linux环境变量: ~/.bash_profile
+
+
+### hadoop的配置文件
+hadoop-env.sh 设置JAVA_HOME
+hdfs-site.xml 设置数据块的冗余度默认3(dfs.replication),设置是否开启HDFS的权限检查(dfs.permissions)
+core-site.xml 设置NameNode的地址(fs.defaultFS),设置HDFS数据保存目录(hadoop.tmp.dir)
+mapred-site.xml 设置yarn(mapreduced.framework.name)
+
+启动Hadoop,start-all.sh,一共有5个进程,NameNode,ResourceManager,NodeManager,SecondaryNameNode,DataNode.
+
+
+
+
+
+
 ### MapReduce核心之shuffle机制
 1.map端的shuffle:map端会处理输入数据并产生中间结果，这个中间结果会写到本地磁盘，而不是HDFS，每个map的输出会先写到内存缓冲区中，当写入的数据达到设定的阈值(io.sort.spill.percent)时，系统会启动一个线程将缓冲区的数据写到磁盘，这个过程叫做spill.在spill写之前，会进行二次排序，首先根据数据所属的partition进行排序，然后每个partition中的数据按key来排序。**partition的目的是将记录划分到不同的reducer上去，以期望能够达到负载均衡，以后的reducer就会根据partition来读取自己对应的数据**。接着运行combiner，combiner本质上也是一个reducer.其目的主要是对将要写入到磁盘上的文件进行一次处理，这样，写入磁盘的数据量就会减少。最后将数据写到本地磁盘上产生spill文件（spill文件保存在{mapperd.local.dir}）指定的目录中，map任务结束后就会被删除）。最后每个map任务可能会产生多个spill文件，在每个map任务完成前，会通过多路归并算法，将这些spill文件归并成一个文件。至此，map的shuffle过程结束。
 
@@ -56,6 +72,13 @@ a periodic checkpoint even if the fs.checkpoint.period hasn't expired.
 
 
 
+
+### Hive
+配置hive-site.xml
+配置Mysql数据库连接信息
+初始化Mysql数据库:schematool -dbType mysql -initSchema
+什么是Hive?
+Hive是基于HDFS之上的一个数据仓库,Hive基于Hadoop之上的一个数据分析引擎,2.0以前(SQL-->Hive-->MapReduce),2.0以后(推荐使用Spark作为SQL的执行引擎,推荐Hive On Spark)
 
 
 
