@@ -3,6 +3,17 @@
 
 注意SpringBoot版本和SpringCloud版本配对的问题
 
+### 简单使用
+1. 开启EurekaServer--->@SpringBootApplication  @EnableEurekaServer
+1. 开启EurekaClient--->@SpringBootApplication  @EnableEurekaClient @RestController
+1. 开启Feign--->@SpringBootApplication @EnableEurekaClient @EnableDiscoveryClient @EnableFeignClients
+@FeignClient(value = "服务接口名称",fallback = "熔断类") @RestController
+1. 开启Ribbon--->@EnableDiscoveryClient @EnableEurekaClient @SpringBootApplication @EnableHystrix @RestController   @HystrixCommand(fallbackMethod = "熔断机制调用服务降级的方法")
+1. 开启ZUUL--->配置文件指定需要转向的服务地址(作用:隐藏真实服务器的IP地址)
+
+
+
+
 
 ## Eureka
 各个服务启动时,Eureka Client都会将服务注册到Eureka Server ,并且Eureka Client还可以反过来从Eureka Server拉取注册表,从而知道其它服务在哪里.
