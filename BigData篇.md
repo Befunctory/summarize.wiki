@@ -16,26 +16,23 @@
 
 
 
-
-
-
-### MapReduce核心之shuffle机制
-1. map端的shuffle:map端会处理输入数据并产生中间结果，这个中间结果会写到本地磁盘，而不是HDFS，每个map的输出会先写到内存缓冲区中，当写入的数据达到设定的阈值(io.sort.spill.percent)时，系统会启动一个线程将缓冲区的数据写到磁盘，这个过程叫做spill.在spill写之前，会进行二次排序，首先根据数据所属的partition进行排序，然后每个partition中的数据按key来排序。**partition的目的是将记录划分到不同的reducer上去，以期望能够达到负载均衡，以后的reducer就会根据partition来读取自己对应的数据**。接着运行combiner，combiner本质上也是一个reducer.其目的主要是对将要写入到磁盘上的文件进行一次处理，这样，写入磁盘的数据量就会减少。最后将数据写到本地磁盘上产生spill文件（spill文件保存在{mapperd.local.dir}）指定的目录中，map任务结束后就会被删除）。最后每个map任务可能会产生多个spill文件，在每个map任务完成前，会通过多路归并算法，将这些spill文件归并成一个文件。至此，map的shuffle过程结束。
-
-2. reduce端的shuffle主要包括三个阶段，copy，sort(merge)和reduce。首先要将map端产生的输出文件拷贝到Reduce端，但每个reducer如何知道自己应该处理那些数据？因为map端进行partition的时候，实际上就相当于指定了每个reducer要处理的数据(partition就对应了Reducer)，所以Reducer在拷贝数据的时候只需拷贝与自己对应的partition中的数据即可。每个Reducer会处理一个或多个partition，但需要将自己对应的partition中的数据从每个map的输出结果中拷贝过来。接下来就是sort阶段，也成为merge阶段，因为这个阶段的主要工作是执行了归并排序。从map端拷贝到reduce端的数据都是有序的，所以很适合归并排序，最终在reduce端生成一个较大的文件作为reduce的输入。最后就是reduce的过程，在这个过程中产生了最终的输出结果，并将其写到HDFS上。
-
-
 ### namenode、secondarynamenode与datanode
-【namenode】
-1. fsimage(元数据信息)：文件目录结构，block和文件的映射关系
-1. edits:操作日志
 
-接收用户操作请求，维护文件系统的目录结构，管理文件与block之间的关系，namenode支持对HDFS中的目录、文件和块做类似文件系统的创建、修改、删除、列表文件和目录等基本操作。块存储管理，在整个HDFS集群中有且只有一个处于active状态的namenode节点，该节点负责对这个命名空间(HDFS)进行管理。
+#### namenode名称节点
+维护HDFS文件系统,是HDFS的主节点,接受客户端请求,上传文件,下载文件,创建目录等等.
+记录客户端操作的日志(edits文件),保存了HDFS最新的状态.
+维护文件元信息,将内存中不常用(采用LRU算法,最近最久未使用)的文件元信息保存在硬盘上(fsimage).
 
-【datanode】
-存储文件 文件被分成block存储在磁盘上，为保证数据安全，文件会有多个副本，namenode和client的指令进行存储或检索block，并且周期性的向namenode节点报告它存了哪些文件的block
 
-【secondarynamenode之checkpoint】
+#### datanode数据节点
+以数据块为单位,保存数据(Hadoop1.0 64M,Hadoop2.0 128M)
+在全分布模式下,至少有两个DataNode节点
+数据保存目录,由hadoop.tmp.dir参数指定
+
+#### Secondary NameNode 第二名称节点
+主要作用是进行日志合并
+
+#### secondarynamenode之checkpoint
 namenode启动流程和元数据的合并流程
 1. namenode的元数据信息先往edits文件中写，当edits文件达到一定的阈值(3600秒或大小到64M)的时候，会开启合并的流程。
 合并的流程：
@@ -56,6 +53,17 @@ fs.checkpoint.size
 the size of the current edit log (in bytes) that triggers
 a periodic checkpoint even if the fs.checkpoint.period hasn't expired.
 (达到设置的日志大小，马上触发checkpoint,即使没有达到间隔时间)
+
+
+
+
+
+
+### MapReduce核心之shuffle机制
+1. map端的shuffle:map端会处理输入数据并产生中间结果，这个中间结果会写到本地磁盘，而不是HDFS，每个map的输出会先写到内存缓冲区中，当写入的数据达到设定的阈值(io.sort.spill.percent)时，系统会启动一个线程将缓冲区的数据写到磁盘，这个过程叫做spill.在spill写之前，会进行二次排序，首先根据数据所属的partition进行排序，然后每个partition中的数据按key来排序。**partition的目的是将记录划分到不同的reducer上去，以期望能够达到负载均衡，以后的reducer就会根据partition来读取自己对应的数据**。接着运行combiner，combiner本质上也是一个reducer.其目的主要是对将要写入到磁盘上的文件进行一次处理，这样，写入磁盘的数据量就会减少。最后将数据写到本地磁盘上产生spill文件（spill文件保存在{mapperd.local.dir}）指定的目录中，map任务结束后就会被删除）。最后每个map任务可能会产生多个spill文件，在每个map任务完成前，会通过多路归并算法，将这些spill文件归并成一个文件。至此，map的shuffle过程结束。
+
+2. reduce端的shuffle主要包括三个阶段，copy，sort(merge)和reduce。首先要将map端产生的输出文件拷贝到Reduce端，但每个reducer如何知道自己应该处理那些数据？因为map端进行partition的时候，实际上就相当于指定了每个reducer要处理的数据(partition就对应了Reducer)，所以Reducer在拷贝数据的时候只需拷贝与自己对应的partition中的数据即可。每个Reducer会处理一个或多个partition，但需要将自己对应的partition中的数据从每个map的输出结果中拷贝过来。接下来就是sort阶段，也成为merge阶段，因为这个阶段的主要工作是执行了归并排序。从map端拷贝到reduce端的数据都是有序的，所以很适合归并排序，最终在reduce端生成一个较大的文件作为reduce的输入。最后就是reduce的过程，在这个过程中产生了最终的输出结果，并将其写到HDFS上。
+
 
 
 ### maptask和reducetask
@@ -107,6 +115,8 @@ Hive的数据模型?
 
 
 
+### Hbase
+Hbase是一个分布式的,面向列的开源数据库.基于ZK,节点有Region,RegionServer,数据存储在HDFS中.
 
 
 
