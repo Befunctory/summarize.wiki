@@ -3,6 +3,12 @@
 
 注意SpringBoot版本和SpringCloud版本配对的问题
 
+## Eureka与Zookeeper对比
+在CAP理论中,zk更看重C和P,即一致性和分区容错性.而Eureka更在意的是A和P,A为高可用.zk中有master和fllower区别,而进入选举模式时,就无法正常对外提供服务.但Eureka中,集群是对等的,地位是对等的,虽不能保证一致性,但至少可以提供注册服务.
+
+
+
+
 ### 简单使用
 1. 开启EurekaServer--->@SpringBootApplication  @EnableEurekaServer
 1. 开启EurekaClient--->@SpringBootApplication  @EnableEurekaClient @RestController
