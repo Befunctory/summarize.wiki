@@ -16,6 +16,9 @@
 username:表示用户名
 host:表示用户在哪个主机上可以登录
 password:设置账号的密码
+#### 修改SQL_MODE
+1. select @@sql_mode;
+1. set sql_mode=(select replace(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
 
 6.配置navicat可以访问mysql*
 `ALTER USER 'root'@'%' IDENTIFIED BY 'yourpassword' PASSWORD EXPIRE NEVER;`
