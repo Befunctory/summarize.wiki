@@ -79,6 +79,80 @@ Spring Web:集成了各种优秀的web层框架模块(Struts,SpringMVC)
 
 
 
+### 深入理解SpringAOP事务的传播机制
+
+#### 事务嵌套的概念
+所谓事务嵌套就是两个事务之间相互调用.spring事务开启,或者是基于接口的或者是基于类的代理被创建(注意一定要是代理,不能手动new一个对象,并且此类有无接口都行,一定要被代理)---spring中的bean只要纳入了IOC管理都是被代理的.所以在同一个类中调用另一个有事务的方法,事务是不会起作用的.
+
+Spring默认情况下会对运行期例外(RuntimeException),即uncheck异常,进行事务回滚.
+如果需要设置遇到checked就不回滚,需要改变规则:
+1. 让checked例外也回滚:在整个方法前加上@Transactional(rollBackFor=Exeption.class)
+1. 让unchecked例外不回滚:@Transactional(rollBackFor=RuntimeException.class)
+1. 不需要事务管理的(只查询的方法):@Transactional(propagation=Propagation.NOT_SUPPORTED)
+
+
+#### 举例解析Spring嵌套事务
+ServiceA#methodA(外部事务),ServiceB#methodB(外部事务)
+
+`ServiceA{`
+`void methodA(){`
+`ServiceB.methodB();`
+`}`
+`}`
+
+`ServiceB{`
+`methodB(){`
+`}`
+`}`
+
+#### spring事务传播属性
+在spring的TransactionDefinition接口中一共定义了六种事务传播机制.
+
+##### PROPAGATION_REQUIRED  支持当前事务,如果当前没有事务,就新建一个事务.(最常见的选择)
+假设当前正要执行的事务不在另一个事务里,那么就起一个新的事务,比如说,ServiceB.methodB的事务级别定义为PROPAGATION_REDUIRED,那么由于执行ServiceA.methodA的时候
+1. 如果ServiceA.methodA已经起了事务,这时调用ServiceB.methodB,ServiceB.methodB看到自己已经运行在ServiceA.methodA的事务内部,就不再起新的事务,这时候外部事务并且是它们共用的.所以这时,**无论ServiceA.methodA和ServiceB.methodB那个方法发生异常,methodA和methodB作为一个整体一起回滚.**
+1. 如果ServiceA.methodA没有事务,ServiceB.methodB就会为自己分配一个事务.这样在ServiceA.methodA中是没有事务控制的.只是在ServiceB.methodB内的任何地方发生异常,ServiceB.methodB将会回滚,不会引起ServiceA.methodA的回滚. 
+
+
+##### PROPAGATION_SUPPORTS  支持当前事务,如果当前没有事务,就以非事务进行处理
+##### PROPAGATION_MANDATORY  支持当前事务,如果当前没有事务,就抛出异常.
+##### PROPAGATION_REQUIRES_NEW 新建事务,如果当前存在事务,就把当前事务挂起.
+启动一个新的,不依赖于环境的内部事务.这个事务将被完全commited或rollBack,而不依赖于外部事务,它拥有自己的隔离范围,自己的锁等等.当内部事务开始执行时,外部事务将会被挂起,内部事务结束时,外部事务将继续执行.
+比如设计ServiceA.methodA的事务级别为PROPAGATION_REQUIRED,ServiceB.methodB的事务级别为PROPAGATION_REQUIRES_NEW,那么当执行到ServiceB.methodB的时候,ServiceA.methodA所在的事务会被挂起,ServiceB.methodB会起一个新的事务,等待ServiceB.methodB的事务执行完毕后,他才继续执行.他与PROPAGATION_REQUIRED的事务区别在于事务的回滚程度.因为ServiceB.methodB是新起的事务,那么就是存在两个不同的事务.
+1. 如果ServiceB.methodB已经提交,那么ServiceA.methodA失败回滚,ServiceB.methodB是不会回滚的.
+1. 如果ServiceB.methodB失败回滚,如果他抛出的异常能被ServiceA.methodA的try_catch捕获,那么ServiceA.methodA仍然可能提交;如果他抛出的异常未能被ServiceA.methodAb捕获,ServiceA.methodA事务将回滚.
+
+
+
+
+
+##### PROPAGATION_NOT_SUPPORT  以非事务方式执行操作,如果当前存在事务,就把当前事务挂起.
+当前不支持事务.比如ServiceA.methodA的事务级别是PROPAGATION_REQUIRED,而ServiceB.methodB的事务级别是PROPAGATION_NOT_SUPPORT,那么当执行到ServiceB.methodB时,ServiceA.methodA的事物挂起,而他以非事务的状态运行完,再继续执行ServiceA.methodA的事务.
+
+
+
+##### PROPAGATION_NEVER  以非事务方式执行,如果当前存在事务,则抛出异常.
+不能在事务中运行,假设ServiceA.methodA的事务级别是PROPAGATION_REQUIRED,而ServiceB.methodB的事物隔离级别是PROPAGATION_NEVER,那么ServiceB.methodB就要抛出异常了.
+
+
+
+
+##### PROPAGATION_NESTED  如果当前存在事务,则在嵌套事务内执行.如果没有事务,则进行与PROPAGATION_REQUIRED类似的操作.
+开始一个嵌套事务,它是已经存在事务的一个真正子事务.嵌套事务开始执行时,它将取得一个savepoint,如果这个嵌套事务失败,将会回滚到savepoint.嵌套事务是外部事务的一部分,只有外部事务结束后它才会被提交.
+比如我们设计的ServiceA.methodA的事务级别为PROPAGATION_REQUIRED,ServiceB.methodB的事务级别为PROPAGATION_NESTED,那么当执行到ServiceB.methodB的时候,ServiceA.methodA所在的事务就会挂起,ServiceB.methodB会起一个新的子事务并设置savepoint,等待ServiceB.methodB的事务执行完成后,他才继续执行.因为ServiceB.methodB是外部事务的子事务,那么:
+1. 如果ServiceB.methodB已经提交,那么ServiceA.methodA失败回滚,ServiceB.methodB也将回滚.
+1. 如果ServiceB.methodB失败回滚,如果Service.methodA能捕获methodB的异常,那么methodA可能提交,反之methodA事务回滚.
+
+PROPAGATION_REQUIRED 完全是一个新的事务,它与外部事务相互独立.
+PROPAGATION_NESTED 则是外部事务的子事务,如果外部事务commited,嵌套事务也会commited,同样适用于RollBack.
+
+
+
+
+
+
+
+
 
 
 
