@@ -142,11 +142,10 @@ ServiceA#methodA(外部事务),ServiceB#methodB(外部事务)
 比如我们设计的ServiceA.methodA的事务级别为PROPAGATION_REQUIRED,ServiceB.methodB的事务级别为PROPAGATION_NESTED,那么当执行到ServiceB.methodB的时候,ServiceA.methodA所在的事务就会挂起,ServiceB.methodB会起一个新的子事务并设置savepoint,等待ServiceB.methodB的事务执行完成后,他才继续执行.因为ServiceB.methodB是外部事务的子事务,那么:
 1. 如果ServiceB.methodB已经提交,那么ServiceA.methodA失败回滚,ServiceB.methodB也将回滚.
 1. 如果ServiceB.methodB失败回滚,如果Service.methodA能捕获methodB的异常,那么methodA可能提交,反之methodA事务回滚.
+1. PROPAGATION_REQUIRED 完全是一个新的事务,它与外部事务相互独立.
+1. PROPAGATION_NESTED 则是外部事务的子事务,如果外部事务commited,嵌套事务也会commited,同样适用于RollBack.
 
-PROPAGATION_REQUIRED 完全是一个新的事务,它与外部事务相互独立.
-PROPAGATION_NESTED 则是外部事务的子事务,如果外部事务commited,嵌套事务也会commited,同样适用于RollBack.
-
-
+#### 在spring中使用PROPAGATION_NESTED的前提,设置TransactionManager的nestedTransactionAllowed属性为true,该属性默认为false.
 
 
 
