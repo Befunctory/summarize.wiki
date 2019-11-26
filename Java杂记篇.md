@@ -530,4 +530,61 @@ ClassLoader.loadClass():只干一件事情，就是将.class文件加载到jvm�
 
 在启动类(SpringBoot)上加上：@EnableAsync
 
+### 如何唤醒一个指定的线程?
+java使用单纯的wait/notify是无法唤醒指定的线程.针对每一个线程做一个 wait object,notify指定obejct即可实现.
+
+1. java.util.concurent.locks下的Condition可以支持唤醒指定的线程.
+1. final Lock lock=new ReentrantLock();
+1. final Condition notFull=lock.newCondition();
+1. final Condition notEmpty=lock.newCOndition();
+1. notFull.await();
+1. notEmpty.signal();
+
+
+
+notify:只有一个等待线程会被唤醒,但是不能保证那个线程会被唤醒,取决于线程调度器.
+
+notifyAll:等爱该锁的线程全部被唤醒.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+00000000000
+
+
+
+
+
 
