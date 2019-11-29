@@ -35,7 +35,18 @@
 1. redis 默认16个库
 
 redis数据结构
-1. String,Hash,List,Set,Sorted-Sets
+1. String,
+1. Hash:
+1. List:
+存放list:lpush mylist a b c
+
+获取整个list:lrange mylist 0 -1 
+
+获取list长度:llen mylist
+
+
+1. Set,
+1. Sorted-Sets
 
 redis持久化机制
 1. 全量同步:定时(同一个周期)将数据拷贝到一个地方也就是RDB存储.(eg:save 900(s) 1(key),900内,有一个key发生变化就写RDB)
