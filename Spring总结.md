@@ -123,12 +123,8 @@ ServiceA#methodA(外部事务),ServiceB#methodB(外部事务)
 1. 如果ServiceB.methodB失败回滚,如果他抛出的异常能被ServiceA.methodA的try_catch捕获,那么ServiceA.methodA仍然可能提交;如果他抛出的异常未能被ServiceA.methodAb捕获,ServiceA.methodA事务将回滚.
 
 
-
-
-
 ##### PROPAGATION_NOT_SUPPORT  以非事务方式执行操作,如果当前存在事务,就把当前事务挂起.
 当前不支持事务.比如ServiceA.methodA的事务级别是PROPAGATION_REQUIRED,而ServiceB.methodB的事务级别是PROPAGATION_NOT_SUPPORT,那么当执行到ServiceB.methodB时,ServiceA.methodA的事物挂起,而他以非事务的状态运行完,再继续执行ServiceA.methodA的事务.
-
 
 
 ##### PROPAGATION_NEVER  以非事务方式执行,如果当前存在事务,则抛出异常.
@@ -149,9 +145,81 @@ ServiceA#methodA(外部事务),ServiceB#methodB(外部事务)
 
 
 
+### Spring的优点
+spring属于低侵入式设计,代码污染极低,降低组件的耦合性,Spring提供了AOP技术(安全,事务,日志,权限),对主流框架的支持.
+
+### BeanFactory和ApplicationContext有什么区别
+BeanFactory和ApplicationFactory是Spring的两大核心接口,都可以当做Spring的容器.其中ApplicationContext是BeanFactory的子接口.
+
+BeanFactory:是Spring最底层的接口,包含了各种Bean的定义,读取Bean配置文档,管理bean的加载,实例化,控制bean的生命周期,维护bean之间的依赖关系.ApplicationContext接口是BeanFactory的衍生.
+
+BeanFactory采用的是延迟加载形式来注入Bean,即只有在使用某个Bean的时候(调用getBean()),才对该Bean进行加载实例化.
+
+ApplicationContext:它是在容器启动时,一次性创建了所有的Bean.
+
+#### Spring的自动装配
+在spring中,对象无需自己查找或创建与其关联的其它对象,由容器负责把需要相互协作的对象引用赋予各个对象,使用Autowire来配置自动装配模式.
+
+Autowired和Resource之间的区别
+1. Autowired默认是按照类型装配注入的,默认情况下它要求依赖对象必须存在.
+1. Resource默认是按照名称来装配注入的,只有当找不到与名称匹配的bean才会按照类型装配注入.
+
+
+#### Spring框架用到了哪些设计模式
+工厂模式:BeanFactory就是简单工厂模式的体现,用来创建对象的实例.
+单例模式:Bean默认为单例模式.
+代理模式:AOP用到了JDK动态代理和CGLIB字节码生成技术.
+模板方法:用来解决重复代码的问题.
+观察者模式:定义对象间一种一对多的依赖关系,当一个对象的状态发生改变时,所有依赖于它的对象都会得到通知后自动更新(ApplicationListener).
+
+
+#### Spring事务的实现方式和实现原理
+Spring事务的本质其实就是数据库对事务的支持,没有数据库对事务的支持,spring是无法提供事务功能的.真正的数据库层的事务提交和回滚是通过binlog或者redo log实现的.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+0000000000
 
 
 
