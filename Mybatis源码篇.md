@@ -90,13 +90,54 @@ sqlSession提供select/insert/update/delete方法，每个线程都有它自己�
 4. CachingExecutor:可缓存数据的Executor,用代理模式包装了其它类型的Executor
 
 
+#### MybatisHandler作用
+背景:
+1. eg1->实体类有个data字段,存数据库的时候转换为毫秒数,读取的时候将毫秒数转换为date.
+1. eg2->JavaBean对象List属性,在数据库存为字符串,读取的时候转换为List.
 
 
+实现方法:继承BaseTypeHandler,重写父类方法.
 
+`@MappedJdbcTypes({JdbcType.VARCHAR})`
+`@MappedTypes({Date.class})`
+`public class MyDateTypeHandler extends BaseTypeHandler<Date> {`
+    `public void setNonNullParameter(PreparedStatement preparedStatement, int i, Date date, JdbcType jdbcType) throws SQLException {`
+        `preparedStatement.setString(i, String.valueOf(date.getTime()));`
+    `}`
 
+    `public Date getNullableResult(ResultSet resultSet, String s) throws SQLException {`
+        `return new Date(resultSet.getLong(s));`
+    `}`
 
+    `public Date getNullableResult(ResultSet resultSet, int i) throws SQLException {`
+        `return new Date(resultSet.getLong(i));`
+    `}`
 
+    `public Date getNullableResult(CallableStatement callableStatement, int i) throws SQLException {`
+        `return callableStatement.getDate(i);`
+    `}`
+`} `
 
+PS:
+1. @MapperedJdbcTypes:定义的是JdbcType类型,必须要是枚举类型.
+1. @MapperedTypes:定义的是JavaType的数据类型,描述了哪些Java类型可被拦截
+1. setNonNullParameter:重新定义写往数据库的数据.
+1. 另外三个方法,将数据库读出的数据进行转换.
+1. 在启用了自定义的TypeHandler之后,数据的读写都会被这个类所过滤.
+
+返回结果配置:
+
+`<resultMap id="resultMap" type="****.User">`
+        `<result typeHandler="***.MyDateTypeHandler" column="regTime" javaType="java.util.Date"`
+                `jdbcType="VARCHAR"`
+                `property="regTime"/>`
+`</resultMap> `
+
+插入数据库配置:
+
+`<insert id="insertUser">`
+        `INSERT INTO user(regTime) VALUES (#{regTime,typeHandler=***.MyDateTypeHandler})`
+`</insert> `
 
 
 
