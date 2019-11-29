@@ -547,11 +547,22 @@ notify:只有一个等待线程会被唤醒,但是不能保证那个线程会被
 notifyAll:等爱该锁的线程全部被唤醒.
 
 
+### Spring Bean的几种作用域
+1. Singleton(单例模式--默认是这种):在整个SpringIOC容器中,使用Singleton定义的Bean将只有一个实例.
+1. ProtoType(原型模式):每次通过容器的getBean方法获取ProtoType定义的Bean时,都将产生一个新的Bean实例.
+1. Request:对于每次HTTP请求,使用Request定义的Bean都将产生一个新实例,即每次HTTP请求将会产生不同的Bean实例.只有在WEB中使用Spring时,该作用域才有效.
+1. Session:对于每次HTTP Session,使用Session定义的Bean都将产生一个新实例.只有在WEB中使用Spring时,该作用域才有效.
 
+怎么维护singleton:对于singleton作用域的Bean,每次请求该Bean都将获取相同的实例,容器负责跟踪Bean实例状态,负责维护Bean实例周期的行为;如果使用的是prototype作用域,程序每次请求该ID的Bean实例,然后返回给程序,Spring容器仅仅使用new关键字创建Bean实例,一旦创建成功,容器不再跟踪实例,也不会维护Bean实例的状态.
 
+区别:Java在创建Java实例时,需要进行内存申请,销毁实例,需要完成垃圾回收,这些工作都会导致系统开销地增加.因此,prototype作用域Bean的创建,销毁代价大.而singleton作用域的bean一旦创建成功,可以重复使用.
 
+#### Spring创建Bean的几种方式
+@Bean注解,XML配置
 
-
+#### 接口和抽象类能不能实例化?能否注入到IOC容器中?为什么
+接口不能被实例化,网上例子通过匿名内部类创建的实体类,其实是new的接口的实现类(语法上有迷惑性).抽象类也是一样的道理.
+不能把抽象类或接口注入到IOC容器中(因为你都不能被new,肯定也不能注入到IOC容器中)
 
 
 
