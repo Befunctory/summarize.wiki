@@ -137,6 +137,12 @@ eg:
 ## JDK1.7  ConcurrentHashMap
 1. 包装HashTable而成
 2. 采用分片锁，默认容量为16个HashTable的数组，根据key的hashCode对数组长度取模，大大降低了多线程情况下阻塞的发生。
+1. ConcurrentHashMap分段锁技术
+ConcurrentHashMap分段锁的含义以及思想,ConcurrentHashMap中的分段锁称为Segment,内部拥有一个Entry数组,数组中的每个元素是一个链表;同时又是一个ReentrantLock(Segment继承了ReentrantLock).当需要put元素的时候,并不是对整个ConcurrentHashMap加锁,而是先通过hashCode来知道他要放在哪一个分段中,然后对这个分段进行加锁,所以只要当多线程put的时候,只要不是放在一个分段中,就实现了真正的并行插入.
+
+
+
+
 
 ## JDK1.8 ConcurrentHashMap
 1. 删除分布式锁技术，改用CAS无锁机制+synchorized,锁的细粒度比JDK1.7更加精细。
