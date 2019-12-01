@@ -248,7 +248,7 @@ class TestF implements Runnable {
 1. Thread-9释放资源
 
 
- ### 线程池
+### 线程池
 
 为什么使用线程池？
 
@@ -309,6 +309,75 @@ public class TestH {
 
 
 }
+
+#### 四种线程池介绍
+1. newSingleThreadExecutor():创建一个单线程化的线程池,它只会用唯一的工作线程来执行任务,保证所有的任务都是按照指定的顺序(FIFO,LIFO,优先级)来执行.
+1. newFixedThreadExecutor():创建一个定长线程池,可控制线程最大并发数,超出的线程会在队列中等待.
+1. newCachedThreadPool():创建一个可缓存的线程池,如果当前没有可用的线程池,在执行结束后缓存60s,如果不被调用则移除线程.调用execute()方法时可以重用缓存中的线程.适用于很多短期异步任务的环境.
+1. newShceduledThreadPool():创建一个定长线程池,支持定时及周期性任务执行.
+
+所有的线程池都是通过ThreadPoolExecutor来创建的线程池,ExecutorService是真正的线程池接口.
+
+#### 线程池ThreadPoolExecutor类中构造器中各个参数的作用
+
+1. corePoolSize:核心池的大小.默认情况下,在创建了线程池后,线程池中的线程数为0,当有任务来了之后,就会创建一个线程去执行任务,当线程池的线程数量达到了corePoolSize之后,就会把到达的任务放到缓存队列中.
+1. maximumPoolSize:线程池最大线程数.它表示线程次最多可以创建多少个线程.
+1. keepAliveTime:表示线程没有任务执行时最多保持多久时间会终止.默认情况下,只有当线程池中的线程的数量大于CoreThreadSize之后,keepAliveTime才会起作用.
+1. hander:表示拒绝处理任务时的策略,有以下四种取值:
+1. ThreadPoolExecutor.AbortPolicy:丢弃任务并抛出RejectExecutionExeception异常.
+1. ThreadPoolExecutor.DiscardPolicy:也是丢弃任务,但是不抛出异常.
+1. ThreadPoolExecutor.DiscardOldestPolicy:丢弃队列最前面的任务,然后重新尝试执行任务.
+1. ThreadPoolExecutor.CallerRunsPolicy:由调用线程处理任务.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### 并发编程 三大性质
 1. 原子性：原子操作是指一个操作不会被调度机制打断，一旦开始，就一直运行到结束，中间不会有任何线程切换。（基本类型的单次读写操作是原子性的，但是符合操作，如：int i=0；i++；就是非原子性的。）
 
