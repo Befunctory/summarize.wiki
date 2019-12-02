@@ -311,7 +311,7 @@ public class TestH {
 }
 
 #### 四种线程池介绍
-1. newSingleThreadExecutor():
+1.  newSingleThreadExecutor():
 创建一个单线程化的线程池,它只会用唯一的工作线程来执行任务,保证所有的任务都是按照指定的顺序(FIFO,LIFO,优先级)来执行.
 
 特点:
@@ -319,10 +319,7 @@ public class TestH {
 单工作线程最大的特点就是可保证顺序的执行各个任务,并且在任意给定的时间不会有多个线程时活动的.
 
 
-
-
-
-1. newFixedThreadExecutor():
+1.  newFixedThreadExecutor():
 创建一个定长线程池,可控制线程最大并发数,超出的线程会在队列中等待.
 
 特点:
@@ -332,8 +329,7 @@ public class TestH {
 但是,在线程池空闲时,不会释放工作线程池,会占用一定的工作资源.
 
 
-
-1. newCachedThreadPool():
+1.  newCachedThreadPool():
 创建一个可缓存的线程池,如果当前没有可用的线程池,在执行结束后缓存60s,如果不被调用则移除线程.调用execute()方法时可以重用缓存中的线程.适用于很多短期异步任务的环境.
 
 特点:
@@ -345,9 +341,7 @@ public class TestH {
 一定要注意控制任务的数量,否则大量线程同时运行,很可能会造成系统瘫痪.
 
 
-
-
-1. newShceduledThreadPool():
+1.  newShceduledThreadPool():
 创建一个定长线程池,支持定时及周期性任务执行.
 
 
