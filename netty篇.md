@@ -98,10 +98,27 @@ API简单，开发门槛低，功能强大，预置了多种编码 解码 功能
 
 ![手写RPC流程图](https://img-blog.csdnimg.cn/2019110712405572.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x4NjY2bHg=,size_16,color_FFFFFF,t_70)
 
+### NettyServer与NettyClient
 
+#### NettyServer端
 
+boss线程池,负责接收请求
+NioEventLoopGroup bossGroup = new NioEventLoopGroup();
 
+工作线程池,处理请求的读写操作
+NioEventLoopGroup workGroup = new NioEventLoopGroup();
 
+处理数据的编码器
+LineBasedFrameDecoder
+
+#### NettyClient端
+
+创建nioEventLoopGroup
+
+NioEventLoopGroup group = new NioEventLoopGroup();
+
+处理信息的编码器
+LineBasedFrameDecoder
 
 
 
