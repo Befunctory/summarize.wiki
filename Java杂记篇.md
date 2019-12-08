@@ -701,7 +701,23 @@ notify会通知一个处在wait状态的线程,如果有多个线程处在wait�
 notifyAll会通知所有处在wait状态的线程,具体执行那个线程,根据优先级而定.
 
 
+### Tomcat调优的几个入手方面
+#### 增加JVM堆内存大小
+-Xms128m JVM初始分配的堆内存
+-Xmx512m JVM最大允许分配的堆内存,按需分配
+-XX:PermSize=64m JVM初始分配的非堆内存
+-XX:MaxPermSize=128m JVM允许分配的非堆内存,按需分配
+-Xms 指定初始化时的栈内存
+-Xmx 指定最大栈内存
 
+#### 解决JRE内存泄露
+性能表现不佳的一个重要原因就是内存泄露.使用tomcat6.0.26以上版本(JreMemoryLeakPreventionListener),使用该监听器可以处理JRE和PermGen的内存泄露.
+
+#### 线程池设置
+线程池指定WEB请求负载的数量,因此,为获得更好的性能这部分应小心处理.可以通过调整连接器属性maxThreadas完成设置.maxThreads的值应该根据流量的大小,如果值过低,超过大小的请求会进入等待状态.如果设置的值过大,Tomcat启动将会花费更多的时间.这个属性的默认值时200.如果请求过多可以通过Tomcat集群实现负载均衡,而不是一味的增大单台Tomcat的maxThreads.
+
+#### 数据库性能调优
+Tomcat性能在等待数据库查询被执行期间会降低.合理设置maxIdle(最大空闲数),maxActive(最大连接数),maxWait(最大建立连接等待时间)
 
 
 
