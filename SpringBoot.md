@@ -20,15 +20,15 @@ YAML是一种人类可读的序列化语言,它通常用于配置文件.与属�
 启动器是一套方便依赖描述符,它可以放在自己的程序中,你可以一站式的获取你所需要的Spring和相关的技术,而不需要依赖描述符,通过示例代码搜索和复制粘贴的负载.
 
 #### 常见的starter会包含那几个方面
-自动配置文件:根据classpath是否存在指定的类来决定是否要执行该功能的自动配置.
-spring.factories:非常重要,指定springboot找到指定的自动配置文件.
-endpoint:可以理解为一个admin,包含对服务的描述,界面,交互.
-health indicator:该starter提供的健康指标.
+1. 自动配置文件:根据classpath是否存在指定的类来决定是否要执行该功能的自动配置.
+1. spring.factories:非常重要,指定springboot找到指定的自动配置文件.
+1. endpoint:可以理解为一个admin,包含对服务的描述,界面,交互.
+1. health indicator:该starter提供的健康指标.
 
 #### springboot starter的工作原理
-spring boot 在启动时,扫描项目所依赖的JAR包,寻找包含spring.factories文件的JAR.
-根据spring.factories配置加载AutoConfigure类
-根据@Conditional注解的条件,进行自动配置并将bean注入Spring Context
+1. spring boot 在启动时,扫描项目所依赖的JAR包,寻找包含spring.factories文件的JAR.
+1. 根据spring.factories配置加载AutoConfigure类
+1. 根据@Conditional注解的条件,进行自动配置并将bean注入Spring Context
 
 
 
