@@ -1,28 +1,50 @@
 ## centos7设置好静态IP地址之后无法上网的解决方案
 注意修改 ifcfg-eno6767676767 的DNS
 
-`TYPE=Ethernet`
-`OXY_METHOD="none"`
-`BROWSER_ONLY="no"`
-`BOOTPROTO="static"`
-`IPADDR="192.168.232.100"`
-`NETMASK="255.255.255.0"`
-`GATEWAY="192.168.232.2"`
-`DEFROUTE="yes"`
-`IPV4_FAILURE_FATAL="no"`
-`IPV6INIT="yes"`
-`IPV6_AUTOCONF="yes"`
-`IPV6_DEFROUTE="yes"`
-`IPV6_FAILURE_FATAL="no"`
-`IPV6_ADDR_GEN_MODE="stable-privacy"`
-`NAME="eno16777736"`
-`UUID="4f40dedc-031b-4b72-ad4d-ef4721947439"`
-`DEVICE="eno16777736"`
-`ONBOOT="yes"`
+1. `TYPE=Ethernet`
+1. `OXY_METHOD="none"`
+1. `BROWSER_ONLY="no"`
+1. `BOOTPROTO="static"`
+1. `IPADDR="192.168.232.100"`
+1. `NETMASK="255.255.255.0"`
+1. `GATEWAY="192.168.232.2"`
+1. `DEFROUTE="yes"`
+1. `IPV4_FAILURE_FATAL="no"`
+1. `IPV6INIT="yes"`
+1. `IPV6_AUTOCONF="yes"`
+1. `IPV6_DEFROUTE="yes"`
+1. `IPV6_FAILURE_FATAL="no"`
+1. `IPV6_ADDR_GEN_MODE="stable-privacy"`
+1. `NAME="eno16777736"`
+1. `UUID="4f40dedc-031b-4b72-ad4d-ef4721947439"`
+1. `DEVICE="eno16777736"`
+1. `ONBOOT="yes"`
 
-`DNS1="114.114.114.114"`
-`DNS2="8.8.8.8"`
+1. `DNS1="114.114.114.114"`
+1. `DNS2="8.8.8.8"`
 
+### windows查看IPO地址以及DNS   
+ipconfig /all
+
+1. 无线局域网适配器 WLAN:
+
+1.    连接特定的 DNS 后缀 . . . . . . . :
+1.    描述. . . . . . . . . . . . . . . : Intel(R) Dual Band Wireless-AC 3165
+1.    物理地址. . . . . . . . . . . . . : 98-54-1B-D8-8B-7D
+1.    DHCP 已启用 . . . . . . . . . . . : 是
+1.    自动配置已启用. . . . . . . . . . : 是
+1.    本地链接 IPv6 地址. . . . . . . . : fe80::24fd:5d05:e6a4:fb52%3(首选)
+1.    IPv4 地址 . . . . . . . . . . . . : 172.16.100.208(首选)
+1.    子网掩码  . . . . . . . . . . . . : 255.255.254.0
+1.    获得租约的时间  . . . . . . . . . : 2019年12月13日 13:19:24
+1.    租约过期的时间  . . . . . . . . . : 2019年12月13日 15:42:54
+1.    默认网关. . . . . . . . . . . . . : 172.16.100.1
+1.    DHCP 服务器 . . . . . . . . . . . : 172.16.100.1
+1.    DHCPv6 IAID . . . . . . . . . . . : 43537435
+1.    DHCPv6 客户端 DUID  . . . . . . . : 00-01-00-01-22-E0-76-B8-54-AB-3A-CD-BA-C1
+1.    DNS 服务器  . . . . . . . . . . . : 114.114.114.114
+1.                                        8.8.8.8
+1.    TCPIP 上的 NetBIOS  . . . . . . . : 已启用
 
 
 
