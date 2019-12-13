@@ -1,3 +1,31 @@
+## centos7设置好静态IP地址之后无法上网的解决方案
+注意修改 ifcfg-eno6767676767 的DNS
+
+`TYPE=Ethernet`
+`OXY_METHOD="none"`
+`BROWSER_ONLY="no"`
+`BOOTPROTO="static"`
+`IPADDR="192.168.232.100"`
+`NETMASK="255.255.255.0"`
+`GATEWAY="192.168.232.2"`
+`DEFROUTE="yes"`
+`IPV4_FAILURE_FATAL="no"`
+`IPV6INIT="yes"`
+`IPV6_AUTOCONF="yes"`
+`IPV6_DEFROUTE="yes"`
+`IPV6_FAILURE_FATAL="no"`
+`IPV6_ADDR_GEN_MODE="stable-privacy"`
+`NAME="eno16777736"`
+`UUID="4f40dedc-031b-4b72-ad4d-ef4721947439"`
+`DEVICE="eno16777736"`
+`ONBOOT="yes"`
+
+`DNS1="114.114.114.114"`
+`DNS2="8.8.8.8"`
+
+
+
+
 ## 关于Centos7中常用命令的记录
 1.升级操作系统（docker在低版本的centos会有莫名其妙的错误，升级操作系统是最好的办法）
 `yum update`
