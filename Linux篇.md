@@ -46,7 +46,11 @@ ipconfig /all
 1.                                        8.8.8.8
 1.    TCPIP 上的 NetBIOS  . . . . . . . : 已启用
 
+#### 根据关键字查询文件
+yum list installed | grep docker
 
+#### 卸载安装包
+yum -y remove  docker.x86_64
 
 ## 关于Centos7中常用命令的记录
 1.升级操作系统（docker在低版本的centos会有莫名其妙的错误，升级操作系统是最好的办法）
