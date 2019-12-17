@@ -103,11 +103,11 @@ centos下找到这个文件： `/etc/rc.d/rc.local`
 设置该文件可执行：`chmod +x /etc/rc.d/rc.local`
 往这个文件写入你要执行的脚本。
 
-`#!/bin/sh`
-`sudo service docker start`
-`echo "开始启动docker里面的容器................"`
-`sudo docker start 8eff03ae8996`
-`echo "启动docker容器成功............"`
+1. `#!/bin/sh`
+1. `sudo service docker start`
+1. `echo "开始启动docker里面的容器................"`
+1. `sudo docker start 8eff03ae8996`
+1. `echo "启动docker容器成功............"`
 
 
 
