@@ -102,6 +102,17 @@ docker start CONTAINER_ID
 centos下找到这个文件： `/etc/rc.d/rc.local`
 设置该文件可执行：`chmod +x /etc/rc.d/rc.local`
 往这个文件写入你要执行的脚本。
+
+`#!/bin/sh`
+`sudo service docker start`
+`echo "开始启动docker里面的容器................"`
+`sudo docker start 8eff03ae8996`
+`echo "启动docker容器成功............"`
+
+
+
+
+
 （遇到的问题，当我配置hadoop的start-all.sh在rc.local中启动时，centos的/var/log/messages系统核心日志文件总是提示找不到start-all.sh这个命令，后来用hadoop的sbin下start-all.sh命令替换，就能成功启动，原因可能是linux在启动系统中，还未加载完某些配置，所以使用相对路径的命令不能成功启动，所以记住，在配置开机自动启动的命令时，最好用绝对路径）
 
 12. Linux启动日志 /var/log/messages
