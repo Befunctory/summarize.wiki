@@ -8,3 +8,6 @@
 
 #### Swagger-UI 提示Unable to infer base url.解决方案
 repository\net\bytebuddy\byte-buddy里面的jar没有下载完全，删除了更新下maven就可以了
+
+#### WIN10删除多余的输入法
+点击电脑右下脚输入法-->进入系统设置的语言-->点击(中文,找到选项,点击它)-->然后删除那些有广告的输入法
