@@ -1,7 +1,10 @@
 # IDEA
 
-### 通过配置 other setting 设置全局maven配置，不用每次新建项目需要重新配置maven
+#### 通过配置 other setting 设置全局maven配置，不用每次新建项目需要重新配置maven
 
-### maven最好使用3.6.1版本,高于此版本会有问题
+#### maven最好使用3.6.1版本,高于此版本会有问题
 
-### IDEA同一个应用启动多个实例  edit configurations-->取消右上角(single instance only)
+#### IDEA同一个应用启动多个实例  edit configurations-->取消右上角(single instance only)
+
+#### Swagger-UI 提示Unable to infer base url.解决方案
+repository\net\bytebuddy\byte-buddy里面的jar没有下载完全，删除了更新下maven就可以了
