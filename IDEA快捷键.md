@@ -14,3 +14,30 @@ repository\net\bytebuddy\byte-buddy里面的jar没有下载完全，删除了更
 
 #### Cannot start process, the working directory '\%MODULE_WORKING_DIR%' does not exist
 解决办法:junit单元测试-->edit configuration--> 清空 working directory
+
+
+#### IDEA查看一个类的所有方法
+alt+7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ooooooooooooo
