@@ -65,6 +65,15 @@ find / -name "*docker*"
 3.创建一个MySQL容器
 `sudo docker run --name=mysql -it -p 3306:3306 -e MYSQL_ROOT_PASSWORD=emc123123 -d mysql`
 
+#### 指定了容器卷
+docker run -it -v /root/training/mysql_slow_log/:/var/lib/mysql/ --name=mysql20200118_2   -e MYSQL_ROOT_PASSWORD=asdf123 -p 3306:3306 -d  mysql:5.7.29
+
+#### 未指定容器卷
+docker run --name=mysql20200118 -it -p 3336:3306 -e MYSQL_ROOT_PASSWORD=asdf123 -d   mysql:5.7.29
+
+
+
+
 4.加上了 -f 就是强制删除一个容器
 `docker rm -f 容器的名字或ID`
 
