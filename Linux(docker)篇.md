@@ -159,7 +159,23 @@ docker exec -it rabbitmq3.7.7 sh
 
 rabbitmq-plugins enable rabbitmq_management
 
+## docker容器安装vim指令
 
+
+docker 容器中安装命令(如果是centos容器使用 yum)
+
+
+1. apt-get update    ##跟新
+1. //vi
+1. apt install vim
+1. //weget
+1. apt install weget
+1. //yum
+1. apt install yum
+1. //ifconfig 
+1. apt install net-tools       
+1. //ping
+1. apt install iputils-ping 
 
 
 
