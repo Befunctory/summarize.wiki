@@ -178,4 +178,25 @@ docker 容器中安装命令(如果是centos容器使用 yum)
 1. apt install iputils-ping 
 
 
+## docker中拷贝文件
+docker cp /root/traing/jdk.tar srp-work:/root/training
+docker cp srp-work:/root/training  /root/traing/jdk.tar 
+
+## docker 安装jdk
+* tar zxvf jdk-8u201-linux-x64.tar.gz
+* vim ~/.bashrc 
+* export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_201  
+* export JRE_HOME=${JAVA_HOME}/jre  
+* export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib  
+* export PATH=${JAVA_HOME}/bin:$PATH  
+
+* source ~/.bashrc
+
+
+
+
+
+
+
+
 
