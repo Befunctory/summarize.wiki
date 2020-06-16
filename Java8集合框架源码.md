@@ -82,6 +82,109 @@ eg:
 
 ` new Thread(ThreadSendMsg::new).start();`
 
+### StreamAPI的用例demo
+
+`public static void main(String[] args) {
+        Trader raoul = new Trader("Raoul", "Milan");
+        Trader mario = new Trader("Mario", "Milan");
+        Trader alan = new Trader("Alan", "Cambridge");
+        Trader brian = new Trader("Brian", "Cambridge");
+        Trader wrian = new Trader("Crian", "Cambridge");
+
+        List<Transaction> transactions = Arrays.asList(
+                new Transaction(brian, 2011, 300),
+                new Transaction(raoul, 2012, 1000),
+                new Transaction(raoul, 2011, 400),
+                new Transaction(mario, 2012, 710),
+                new Transaction(wrian, 2011, 700),
+                new Transaction(alan, 2011, 950)
+        );
+        //1.找出2011年发生的所有交易，并按交易额排序
+        Stream<Transaction> stream = transactions.stream();
+
+        List<Transaction> collect = stream.filter(i -> i.getYear() == 2011).sorted((a, b) -> {
+            if (a.getValue() >= b.getValue()) {
+                return 1;
+            } else {
+                return 0;
+            }
+        }).collect(Collectors.toList());
+        System.out.println(collect);
+        //交易员在哪些不同的城市工作过
+
+        //查找所有来自剑桥的交易员，并按姓名排序
+        //返回所有交易员的姓名字符串，并按字母顺序排序
+        List<String> collect1 = transactions.stream().map(Transaction::getTrader).map(Trader::getName).sorted((a, b) -> {
+            char c = a.charAt(0);
+            char d = b.charAt(0);
+            Integer e = Integer.valueOf(c);
+            Integer f = Integer.valueOf(d);
+            if (e - f < 0) {
+                return -1;
+            }
+            return 0;
+        }).distinct().collect(Collectors.toList());
+
+        System.out.println(collect1);
+
+        //有没有交易员在米兰工作的？
+        List<Trader> collect11 = transactions.stream().filter(i -> "Milan".equals(i.getTrader().getCity())).map(Transaction::getTrader).distinct().collect(Collectors.toList());
+        System.out.println(collect11);
+
+
+        Integer parallelResult1 = Stream.of(1, 2, 3).parallel().reduce(10, (x, y) -> x + y, (x, y) -> x * y);
+        Stream<Integer> parallel = Stream.of(1, 2, 3).parallel();
+
+
+        //打印生活在剑桥的交易员的所有交易额
+        int reduce = transactions.stream().filter(i ->
+                "Cambridge".equals(i.getTrader().getCity()))
+                .map(Transaction::getValue).parallel()
+                .reduce(0, (x, y) -> x + y);
+        int reduce2 = transactions.stream().filter(i ->
+                "Cambridge".equals(i.getTrader().getCity()))
+                .map(Transaction::getValue)
+                .reduce(0, (w, z) -> w +z+ 10);
+
+        List<Integer> collect2 = transactions.stream().filter(i ->
+                "Cambridge".equals(i.getTrader().getCity()))
+                .map(Transaction::getValue).collect(Collectors.toList());
+        System.out.println(reduce);
+        System.out.println(reduce2);
+        System.out.println(collect2);
+        //所有交易中，最高的交易额是多少
+        Transaction transaction = transactions.stream().max((a, b) -> {
+            if (a.getValue() <= b.getValue()) {
+                return -1;
+            }
+            return 0;
+        }).get();
+
+        System.out.println(transaction);
+        List<Transaction> collect10 = transactions.stream().sorted((a, b) -> {
+            if (a.getValue() >= b.getValue()) {
+                return -1;
+            } else {
+                return 1;
+            }
+        }).limit(1).collect(Collectors.toList());
+          System.out.println(collect10);
+        
+        //找到交易额最小的交易
+        Transaction transaction9 = transactions.stream().min((a, b) -> {
+            if (a.getValue() <= b.getValue()) {
+                return -1;
+            }
+            return 0;
+        }).get();
+
+        System.out.println(transaction9);
+    }`
+
+
+
+
+
 ### 数组与链表的区别
 1. 数组：在内存中，数组是一块连续的区域。插入数据和删除数据时，目标位置后面的数据要进行移动，所以效率很低。随机读取效率很高，因为数组是连续的，知道每一个数组的内存地址，可以直接找到该地址的数据。每次定义数组大小固定，可能浪费空间，数组定义的空间不够用时，要重新定义数组，不利于扩展。
 
