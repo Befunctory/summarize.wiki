@@ -23,6 +23,9 @@
 1. `DNS1="114.114.114.114"`
 1. `DNS2="8.8.8.8"`
 
+
+## 改完IP地址之后修改vwware的网络编辑器
+
 ### windows查看IPO地址以及DNS   
 ipconfig /all
 
