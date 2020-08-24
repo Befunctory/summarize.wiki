@@ -1,3 +1,20 @@
+## 安装docker 
+
+docker version报下面这个错的解决方案
+
+Cannot connect to the Docker daemon at tcp://0.0.0.0:2375. Is the docker dae
+
+
+* vi ~/.bashrc
+
+* # 在最下面添加一行：
+* export DOCKER_HOST='unix:///var/run/docker.sock'
+* source .bashrc
+
+
+
+
+
 ## centos7设置好静态IP地址之后无法上网的解决方案
 注意修改 ifcfg-eno6767676767 的DNS
 
