@@ -18,6 +18,8 @@ Cannot connect to the Docker daemon at tcp://0.0.0.0:2375. Is the docker dae
 ## centos7设置好静态IP地址之后无法上网的解决方案
 注意修改 ifcfg-eno6767676767 的DNS
 
+####  修改地址    /etc/sysconfig/network-scripts
+
 1. `TYPE=Ethernet`
 1. `OXY_METHOD="none"`
 1. `BROWSER_ONLY="no"`
