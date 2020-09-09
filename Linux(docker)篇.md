@@ -108,6 +108,9 @@ password:设置账号的密码
 1. select @@sql_mode;
 1. set sql_mode=(select replace(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
 
+### 进入mysql
+mysql -u root -p
+
 ## 重点:配置navicat可以访问mysql
 1. 修改root用户可以远程登录
 1. update user set host='%' where user='root';
